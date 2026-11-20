@@ -47,19 +47,19 @@ export default function LocationsPage() {
     <div className="min-h-screen bg-slate-50/50">
       <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
         {/* Top Toggle - Google Style */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 border-b border-slate-200 pb-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 mb-6 sm:mb-10 border-b border-slate-200 pb-6 sm:pb-8">
           <div>
-            <h1 className="text-2xl font-headline font-bold text-slate-900">Location Management</h1>
-            <p className="text-sm text-slate-500 font-medium">Register and oversee logistics nodes across the network.</p>
+            <h1 className="text-xl sm:text-2xl font-headline font-bold text-slate-900">Location Management</h1>
+            <p className="hidden sm:block text-sm text-slate-500 font-medium">Register and oversee logistics nodes across the network.</p>
           </div>
 
-          <div className="bg-white p-1 rounded-xl border border-slate-200 shadow-sm flex items-center gap-1 self-start">
+          <div className="bg-white p-1 rounded-xl border border-slate-200 shadow-sm flex items-center gap-1 w-full sm:w-auto self-start">
             <button
               onClick={() => {
                 setViewMode('view');
                 setPickedData(null);
               }}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
                 viewMode === 'view' ? 'bg-slate-900 text-white shadow-md' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -72,7 +72,7 @@ export default function LocationsPage() {
                 setStep(1);
                 setPickedData(null);
               }}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
                 viewMode === 'add' ? 'bg-slate-900 text-white shadow-md' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
               }`}
             >

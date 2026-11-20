@@ -101,7 +101,7 @@ export const AddTruckForm = ({ formData, isSubmitting, onInputChange, onSubmit }
       <button
         type="submit"
         disabled={isSubmitting}
-        className="px-6 py-2 bg-blue-600 text-white rounded-md font-medium text-sm flex items-center justify-center gap-2 hover:bg-blue-700 transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+        className="w-full sm:w-auto px-6 py-3 sm:py-2 bg-blue-600 text-white rounded-md font-medium text-sm flex items-center justify-center gap-2 hover:bg-blue-700 transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
       >
         {isSubmitting ? (
           <>

@@ -298,7 +298,7 @@ export const NotificationBell = () => {
   );
 
   return (
-    <div ref={panelRef} className="fixed bottom-6 right-6 z-[60]">
+    <div ref={panelRef} className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60]">
       {/* ── Bell button ─────────────────────────────────────────────────────── */}
       <motion.button
         whileHover={{ scale: 1.05 }}
@@ -338,7 +338,7 @@ export const NotificationBell = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="absolute bottom-[72px] right-0 w-[380px] max-h-[520px] bg-white rounded-2xl shadow-2xl shadow-slate-400/30 border border-slate-200 flex flex-col overflow-hidden"
+            className="absolute bottom-[68px] sm:bottom-[72px] right-0 w-[calc(100vw-2rem)] sm:w-[380px] max-h-[70dvh] sm:max-h-[520px] bg-white rounded-2xl shadow-2xl shadow-slate-400/30 border border-slate-200 flex flex-col overflow-hidden"
             id="notification-panel"
           >
             {/* Header */}

@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { MapPin, Loader2, ChevronDown, Search, Check, Map as MapIcon, List, Lock } from 'lucide-react';
+import { MapPin, Loader2, ChevronDown, Search, Check, Map as MapIcon, List } from 'lucide-react';
 
 const MapPicker = dynamic(() => import('@/components/ui/MapPicker/MapPicker'), {
   ssr: false,
@@ -193,9 +193,9 @@ export const LocationInput = ({ type, placeholder, value, lat, lng, onChange, on
                     <span>{showMap ? 'Show Saved Locations' : 'Choose from Maps'}</span>
                 </div>
                 <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
-                    showMap ? 'text-slate-400 bg-slate-200/70 border-slate-300/60' : 'text-blue-700 bg-blue-100/80 border-blue-200'
+                    showMap ? 'text-blue-700 bg-blue-100/80 border-blue-200' : 'text-blue-700 bg-blue-100/80 border-blue-200'
                 }`}>
-                    {showMap ? 'Demo Locked' : 'Recommended'}
+                    {showMap ? 'Quick Select' : 'Pin Drop'}
                 </span>
             </button>
 
@@ -226,44 +226,62 @@ export const LocationInput = ({ type, placeholder, value, lat, lng, onChange, on
                     </div>
                 </div>
             ) : (
-                /* Censored & Blurred Saved Locations & Search Feature */
-                <div className="relative overflow-hidden min-h-[300px]">
-                    {/* Blurred background preview of the search bar and saved locations list */}
-                    <div className="filter blur-[3px] opacity-25 select-none pointer-events-none p-3 space-y-3">
-                        <div className="p-2.5 border border-slate-200 rounded-lg bg-slate-50 flex items-center gap-2">
-                            <Search className="w-4 h-4 text-slate-400" />
-                            <div className="h-4 bg-slate-200 rounded w-40" />
+                /* Searchable Saved Locations List */
+                <div className="flex flex-col max-h-[320px]">
+                    <div className="p-3 border-b border-slate-100 bg-slate-50/60">
+                        <div className="relative">
+                            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Search saved locations..."
+                                autoFocus
+                                className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                            />
                         </div>
-                        {['Manila North Harbor Terminal', 'Batangas International Port & Depot', 'Clark Logistics Hub, Pampanga', 'Subic Bay Freeport Terminal'].map((name, idx) => (
-                            <div key={idx} className="flex items-center gap-3 p-2.5 border-b border-slate-100 last:border-0">
-                                <div className="w-8 h-8 rounded-lg bg-slate-200" />
-                                <div className="h-4 bg-slate-300 rounded w-48" />
-                            </div>
-                        ))}
                     </div>
 
-                    {/* Prominent Censored / Demo Locked Overlay */}
-                    <div className="absolute inset-0 bg-white/85 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10 select-none">
-                        <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-600 mb-3 shadow-sm ring-4 ring-amber-50">
-                            <Lock className="w-6 h-6" />
-                        </div>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100/90 px-2.5 py-0.5 rounded-full border border-amber-200 mb-2">
-                            Feature Not Available in Demo
-                        </span>
-                        <h4 className="text-sm font-bold text-slate-800">
-                            Saved Locations & Search
-                        </h4>
-                        <p className="text-xs text-slate-500 max-w-[260px] mt-1 mb-4 leading-relaxed">
-                            Database search and saved depot rosters are disabled in the demo. Please use the map to drop a pin.
-                        </p>
-                        <button
-                            type="button"
-                            onClick={() => setShowMap(true)}
-                            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 transition-all flex items-center gap-2 cursor-pointer active:scale-95"
-                        >
-                            <MapIcon size={14} />
-                            Choose from Maps (Pin Drop)
-                        </button>
+                    <div className="overflow-y-auto divide-y divide-slate-100 max-h-[250px]">
+                        {isLoading ? (
+                            <div className="flex items-center justify-center gap-2 py-8 text-xs font-semibold text-slate-400">
+                                <Loader2 className="w-4 h-4 animate-spin text-blue-500" />
+                                Loading saved locations...
+                            </div>
+                        ) : locations.length === 0 ? (
+                            <div className="py-8 px-4 text-center text-xs font-medium text-slate-400">
+                                {searchQuery ? 'No saved locations match your search.' : 'No saved locations found.'}
+                            </div>
+                        ) : (
+                            locations.map((loc) => {
+                                const isSelected = value === loc.name && lat === loc.lat && lng === loc.long;
+                                return (
+                                    <button
+                                        key={loc.id}
+                                        type="button"
+                                        onClick={() => handleSelect(loc)}
+                                        className={`w-full px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                                            isSelected ? 'bg-blue-50/70' : 'hover:bg-slate-50'
+                                        }`}
+                                    >
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                                                isSelected ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'
+                                            }`}>
+                                                <MapPin size={15} />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-semibold text-slate-800 truncate">{loc.name}</p>
+                                                <p className="text-[11px] text-slate-400 font-mono">
+                                                    {loc.lat.toFixed(4)}, {loc.long.toFixed(4)}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        {isSelected && <Check className="w-4 h-4 text-blue-600 shrink-0" />}
+                                    </button>
+                                );
+                            })
+                        )}
                     </div>
                 </div>
             )}

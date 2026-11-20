@@ -23,12 +23,12 @@ const DriverList: React.FC = () => {
         <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800">Fleet Drivers</h1>
-                    <p className="text-sm text-gray-500">Manage your active driver fleet</p>
+                    <h1 className="text-xl sm:text-2xl font-bold text-gray-800">Fleet Drivers</h1>
+                    <p className="hidden sm:block text-sm text-gray-500">Manage your active driver fleet</p>
                 </div>
                 <button
                     onClick={() => setModalOpen(true)}
-                    className="bg-blue-600 cursor-pointer hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all shadow-sm active:scale-95 whitespace-nowrap"
+                    className="w-full sm:w-auto bg-blue-600 cursor-pointer hover:bg-blue-700 text-white px-4 py-2.5 sm:py-2 rounded-lg transition-all shadow-sm active:scale-95 whitespace-nowrap font-semibold text-sm"
                 >
                     + Add New Driver
                 </button>

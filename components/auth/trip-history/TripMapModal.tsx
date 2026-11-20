@@ -992,7 +992,7 @@ function MapRenderer({
         };
     }, []);
 
-    return <div ref={containerRef} className="w-full h-full min-h-[380px]" />;
+    return <div ref={containerRef} className="w-full h-full min-h-[240px] sm:min-h-[300px]" />;
 }
 
 // ── Segment Panel ────────────────────────────────────────────────────────────
@@ -1455,32 +1455,31 @@ export function TripMapModal({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.96, y: 12 }}
                         transition={{ type: 'spring', stiffness: 340, damping: 30 }}
-                        className="fixed z-[10000] inset-0 flex items-center justify-center pointer-events-none p-4"
+                        className="fixed z-[10000] inset-0 flex items-center justify-center pointer-events-none p-2 sm:p-4"
                     >
                         <div
-                            className={`pointer-events-auto w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col transition-[max-width] duration-300 ${hasSegments ? 'max-w-5xl' : 'max-w-2xl'
+                            className={`pointer-events-auto w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] transition-[max-width] duration-300 ${hasSegments ? 'max-w-5xl' : 'max-w-2xl'
                                 }`}
-                            style={{ maxHeight: '90vh' }}
                             onClick={(e) => e.stopPropagation()}
                         >
 
                             {/* ── Header ─────────────────────────────────────────── */}
-                            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-                                <div className="flex items-center gap-2.5">
-                                    <div className="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center">
+                            <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-4 border-b border-slate-100">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <div className="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
                                         <Route className="w-4 h-4 text-blue-600" />
                                     </div>
-                                    <div>
-                                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Route Preview</p>
+                                    <div className="min-w-0">
+                                        <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest">Route Preview</p>
                                         {tripLabel && (
-                                            <p className="text-sm font-semibold text-slate-700 leading-tight">{tripLabel}</p>
+                                            <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-tight truncate">{tripLabel}</p>
                                         )}
                                         {!isLoading && !error && (
                                             <motion.span
                                                 key={currentLegCoords.length} // Re-animates every time the count changes
                                                 initial={{ opacity: 0.5, scale: 0.95 }}
                                                 animate={{ opacity: 1, scale: 1 }}
-                                                className="text-[11px] text-slate-400 font-semibold mt-0.5"
+                                                className="hidden sm:inline-block text-[11px] text-slate-400 font-semibold mt-0.5"
                                             >
                                                 Legs: {legs.length} • Points: {currentLegCoords.length}
                                                 {hasSegments && ` • Segments: ${segments.length}`}
@@ -1491,7 +1490,8 @@ export function TripMapModal({
                                 </div>
                                 <button
                                     onClick={onClose}
-                                    className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors"
+                                    className="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                                    aria-label="Close route preview"
                                 >
                                     <X className="w-4 h-4 text-slate-500" />
                                 </button>

@@ -82,9 +82,9 @@ export default function AddVehiclePage() {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="p-4 sm:p-6 lg:p-10 flex flex-col items-center justify-center min-h-[calc(100vh-100px)]"
+      className="p-4 sm:p-6 lg:p-10 flex flex-col items-center justify-center min-h-[calc(100dvh-57px)] lg:min-h-screen"
     >
-      <div className="w-full max-w-lg bg-white p-8 sm:p-12 rounded-xl shadow-sm border border-slate-200">
+      <div className="w-full max-w-lg bg-white p-5 sm:p-8 lg:p-12 rounded-xl shadow-sm border border-slate-200">
         <AddVehicleHeader />
 
         <AddTruckForm

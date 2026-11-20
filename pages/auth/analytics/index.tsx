@@ -242,14 +242,14 @@ export default function AnalyticsPage() {
                 className="p-4 sm:p-8 lg:p-12 max-w-[1400px] w-full mx-auto flex flex-col items-center"
             >
                 {/* Hero */}
-                <div className="mb-12 text-center">
-                    <span className="text-secondary font-bold text-base tracking-widest uppercase block mb-2">
+                <div className="mb-6 sm:mb-12 text-center">
+                    <span className="text-secondary font-bold text-xs sm:text-base tracking-widest uppercase block mb-1.5 sm:mb-2">
                         Fleet Metrics
                     </span>
-                    <h1 className="font-headline font-extrabold text-4xl sm:text-5xl lg:text-6xl text-on-surface leading-tight">
+                    <h1 className="font-headline font-extrabold text-3xl sm:text-5xl lg:text-6xl text-on-surface leading-tight">
                         Analytics
                     </h1>
-                    <p className="text-lg text-on-surface-variant mt-4 leading-relaxed">
+                    <p className="hidden sm:block text-base lg:text-lg text-on-surface-variant mt-4 leading-relaxed">
                         Track completed trip distances and fuel consumption over time.
                     </p>
                 </div>
@@ -316,14 +316,14 @@ export default function AnalyticsPage() {
                     </div>
 
                     {/* Preset range buttons */}
-                    <div className="flex flex-col gap-1.5 shrink-0">
-                        <label className="text-sm font-bold uppercase tracking-widest text-slate-400">Range</label>
+                    <div className="flex flex-col gap-1.5 w-full sm:w-auto shrink-0">
+                        <label className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Range</label>
                         <div className="flex gap-2">
                             {DATE_RANGES.map(days => (
                                 <button
                                     key={days}
                                     onClick={() => { setActivePreset(days); setCustomFrom(''); setCustomTo(''); }}
-                                    className={`px-5 py-3 rounded-xl font-bold text-sm uppercase tracking-widest transition-all ${
+                                    className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-widest transition-all ${
                                         activePreset === days
                                             ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
                                             : 'bg-white border border-slate-200 text-slate-500 hover:border-slate-300'
@@ -336,9 +336,9 @@ export default function AnalyticsPage() {
                     </div>
  
                     {/* Custom date range */}
-                    <div className="flex flex-col gap-1.5 flex-1 min-w-[320px]">
+                    <div className="flex flex-col gap-1.5 w-full sm:flex-1 sm:min-w-[300px]">
                         <div className="flex items-center gap-3">
-                            <label className="text-sm font-bold uppercase tracking-widest text-slate-400">Custom Range</label>
+                            <label className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Custom Range</label>
                             {(customFrom || customTo) && (
                                 <button
                                     onClick={() => { setCustomFrom(''); setCustomTo(''); setActivePreset(30); }}
@@ -348,19 +348,19 @@ export default function AnalyticsPage() {
                                 </button>
                             )}
                         </div>
-                        <div className="flex flex-row gap-2 items-center">
+                        <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
                             <input
                                 type="date"
                                 value={customFrom}
                                 onChange={e => { setCustomFrom(e.target.value); setActivePreset(null); }}
-                                className="flex-1 min-w-[145px] bg-white border border-slate-200 text-on-surface text-base font-semibold rounded-xl px-4 py-3 outline-none hover:border-slate-300 transition-colors"
+                                className="w-full sm:flex-1 min-w-0 bg-white border border-slate-200 text-on-surface text-sm sm:text-base font-semibold rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 outline-none hover:border-slate-300 transition-colors"
                             />
-                            <span className="text-xs text-slate-400 font-bold shrink-0">to</span>
+                            <span className="text-xs text-slate-400 font-bold shrink-0 text-center">to</span>
                             <input
                                 type="date"
                                 value={customTo}
                                 onChange={e => { setCustomTo(e.target.value); setActivePreset(null); }}
-                                className="flex-1 min-w-[145px] bg-white border border-slate-200 text-on-surface text-base font-semibold rounded-xl px-4 py-3 outline-none hover:border-slate-300 transition-colors"
+                                className="w-full sm:flex-1 min-w-0 bg-white border border-slate-200 text-on-surface text-sm sm:text-base font-semibold rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 outline-none hover:border-slate-300 transition-colors"
                             />
                         </div>
                     </div>

@@ -36,8 +36,8 @@ export default function App({ Component, pageProps: { session, ...pageProps } }:
           {isAuthPage ? (
             <NotificationProvider>
               {/* Mobile Top Bar */}
-              <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-slate-100 border-b border-slate-200 sticky top-0 z-30">
-                <span className="font-heading font-bold text-lg text-emerald-800">Fleet Manager</span>
+              <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 h-[57px] bg-slate-100 border-b border-slate-200">
+                <span className="font-heading font-bold text-lg text-emerald-800 truncate">Fleet Manager</span>
                 <button
                   onClick={() => setSidebarOpen(true)}
                   className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
@@ -54,7 +54,7 @@ export default function App({ Component, pageProps: { session, ...pageProps } }:
               {/* Notification system — active on all auth pages */}
               <NotificationBell />
 
-              <main className="flex-1 lg:ml-64 min-h-screen relative w-full">
+              <main className="flex-1 lg:ml-64 min-h-[calc(100dvh-57px)] lg:min-h-screen relative w-full min-w-0">
                 <Component {...pageProps} key={router.pathname} />
               </main>
             </NotificationProvider>

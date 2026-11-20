@@ -53,11 +53,11 @@ export default function ViewVehiclesPage() {
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto bg-slate-50/50 min-h-screen">
       {/* Page Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-headline font-extrabold text-on-surface">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-headline font-extrabold text-on-surface">
           Vehicle Inventory
         </h1>
-        <p className="text-slate-500 mt-1">
+        <p className="hidden sm:block text-slate-500 mt-1">
           Real-time status and performance tracking for all registered fleet units.
         </p>
       </div>

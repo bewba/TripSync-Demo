@@ -78,17 +78,18 @@ export function FuelChart({ data, tripCount }: FuelChartProps) {
 
     return (
         <div 
-            className="bg-surface-container-lowest rounded-2xl border border-slate-100 shadow-sm p-6"
+            className="bg-surface-container-lowest rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            <p className="text-base font-bold uppercase tracking-widest text-on-surface mb-1.5">Fuel Consumed</p>
-            <p className="text-4xl font-black text-on-surface font-headline">
+            <p className="text-xs sm:text-base font-bold uppercase tracking-widest text-on-surface mb-1 sm:mb-1.5">Fuel Consumed</p>
+            <p className="text-2xl sm:text-4xl font-black text-on-surface font-headline">
                 {data.reduce((sum, d) => sum + d.total_fuel, 0).toFixed(2)}
-                <span className="text-base font-semibold text-slate-400 ml-1.5">L total</span>
+                <span className="text-sm sm:text-base font-semibold text-slate-400 ml-1.5">L total</span>
             </p>
-            <p className="text-base text-slate-400 mb-8">across <span className="font-bold text-slate-500">{tripCount}</span> trip{tripCount !== 1 ? 's' : ''}</p>
-            <ResponsiveContainer width="100%" height={400}>
+            <p className="text-sm sm:text-base text-slate-400 mb-5 sm:mb-8">across <span className="font-bold text-slate-500">{tripCount}</span> trip{tripCount !== 1 ? 's' : ''}</p>
+            <div className="w-full h-[260px] sm:h-[340px] lg:h-[400px]">
+            <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data} syncId="fuelAnalytics" margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
                     <defs>
                         <linearGradient id="fuelGradient" x1="0" y1="0" x2="0" y2="1">
@@ -99,12 +100,12 @@ export function FuelChart({ data, tripCount }: FuelChartProps) {
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis
                         dataKey="date"
-                        tick={{ fontSize: 14, fill: '#64748b', fontWeight: 700 }}
+                        tick={{ fontSize: 11, fill: '#64748b', fontWeight: 700 }}
                         tickLine={false}
                         axisLine={false}
                     />
                     <YAxis
-                        tick={{ fontSize: 14, fill: '#64748b', fontWeight: 700 }}
+                        tick={{ fontSize: 11, fill: '#64748b', fontWeight: 700 }}
                         tickLine={false}
                         axisLine={false}
                         unit=" L"
@@ -121,6 +122,7 @@ export function FuelChart({ data, tripCount }: FuelChartProps) {
                     />
                 </AreaChart>
             </ResponsiveContainer>
+            </div>
         </div>
     );
 }

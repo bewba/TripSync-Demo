@@ -174,7 +174,7 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({
         <>
             <AnimatePresence>
                 {isOpen && (
-                    <div key="trip-detail-modal" className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+                    <div key="trip-detail-modal" className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-4">
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
@@ -187,48 +187,49 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+                            className="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[90vh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col"
                         >
-                            <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
-                                <div className="flex items-center gap-4">
-                                    <div>
-                                        <h2 className="text-xl font-bold text-slate-900">Trip Details</h2>
-                                        <p className="text-sm text-slate-500">Record for {formatDate(requestInfo.requestDate) || "Unknown Date"}</p>
+                            <div className="px-4 py-4 sm:px-8 sm:py-6 border-b border-slate-100 flex justify-between items-center gap-3 bg-white sticky top-0 z-10">
+                                <div className="flex flex-wrap items-center gap-2 sm:gap-4 min-w-0">
+                                    <div className="min-w-0">
+                                        <h2 className="text-lg sm:text-xl font-bold text-slate-900 truncate">Trip Details</h2>
+                                        <p className="hidden sm:block text-sm text-slate-500">Record for {formatDate(requestInfo.requestDate) || "Unknown Date"}</p>
                                     </div>
                                     {!isLoading && tripData && (
-                                        <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${getStatusColor(tripData.status || '')}`}>
+                                        <span className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border shrink-0 ${getStatusColor(tripData.status || '')}`}>
                                             {tripData.status || 'Unknown'}
                                         </span>
                                     )}
                                 </div>
 
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 shrink-0">
 
                                     <button
                                         onClick={onClose}
                                         className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-400 hover:text-slate-600 cursor-pointer"
+                                        aria-label="Close trip details"
                                     >
                                         <Close />
                                     </button>
                                 </div>
                             </div>
 
-                            <div className="flex-1 overflow-y-auto p-8 space-y-10 custom-scrollbar">
+                            <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-10 custom-scrollbar">
                                 {isLoading ? (
-                                    <div className="h-[400px] flex flex-col items-center justify-center text-slate-400 gap-4">
+                                    <div className="h-[300px] sm:h-[400px] flex flex-col items-center justify-center text-slate-400 gap-4">
                                         <div className="w-12 h-12 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
                                         <p className="font-bold uppercase tracking-widest text-xs animate-pulse">Fetching complete record...</p>
                                     </div>
                                 ) : (
                                     <>
                                         <section>
-                                            <div className="flex items-center gap-3 mb-6">
-                                                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+                                            <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                                                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                                                     <CalendarToday fontSize="small" />
                                                 </div>
-                                                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">General Information</h3>
+                                                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">General Information</h3>
                                             </div>
-                                            <div className="grid grid-cols-2 gap-8 pl-11">
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 pl-0 sm:pl-11">
                                                 <InfoItem label="Travel Purpose" value={requestInfo.travelPurpose || (requestInfo as any).travel_purpose} />
                                                 <InfoItem label="Date & Time of Request" value={`${formatDate(requestInfo.requestDate || (requestInfo as any).request_date) || ''} • ${requestInfo.requestTime || (requestInfo as any).request_time || ''}`} />
                                                 <InfoItem label="Scheduled Departure" value={formatDateTime(requestInfo.scheduledDeparture || (requestInfo as any).scheduled_departure)} />
@@ -237,64 +238,64 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({
                                         </section>
 
                                         <section>
-                                            <div className="flex items-center gap-3 mb-6">
-                                                <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+                                            <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                                                <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
                                                     <Person fontSize="small" />
                                                 </div>
-                                                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">Requester Details</h3>
+                                                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Requester Details</h3>
                                             </div>
-                                            <div className="grid grid-cols-2 gap-8 pl-11">
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 pl-0 sm:pl-11">
                                                 <InfoItem label="Requested By" value={requestInfo.requestedBy || (requestInfo as any).requested_by} />
                                             </div>
                                         </section>
 
                                         {(requestInfo.notes || (requestInfo as any).notes) && (
                                             <section>
-                                                <div className="flex items-center gap-3 mb-6">
-                                                    <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600">
+                                                <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                                                    <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600 shrink-0">
                                                         <InventoryIcon fontSize="small" />
                                                     </div>
-                                                    <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">Trip Notes</h3>
+                                                    <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Trip Notes</h3>
                                                 </div>
-                                                <div className="pl-11">
-                                                    <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100 italic text-slate-600 text-sm leading-relaxed">
+                                                <div className="pl-0 sm:pl-11">
+                                                    <div className="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-100 italic text-slate-600 text-sm leading-relaxed">
                                                         "{requestInfo.notes || (requestInfo as any).notes}"
                                                     </div>
                                                 </div>
                                             </section>
                                         )}
 
-                                        <div className="h-px bg-slate-100 mx-4" />
+                                        <div className="h-px bg-slate-100 mx-0 sm:mx-4" />
 
                                         <section>
-                                            <div className="flex items-center gap-3 mb-6">
-                                                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+                                            <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                                                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                                                     <LocalShipping fontSize="small" />
                                                 </div>
-                                                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">Logistics & Fuel</h3>
+                                                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Logistics & Fuel</h3>
                                             </div>
-                                            <div className="pl-11">
-                                                <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100 flex flex-col sm:flex-row justify-between items-start gap-4">
-                                                    <div className="flex-1">
+                                            <div className="pl-0 sm:pl-11">
+                                                <div className="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-100 flex flex-col sm:flex-row justify-between items-start gap-4">
+                                                    <div className="flex-1 w-full sm:w-auto">
                                                         <p className="text-[10px] text-slate-400 uppercase font-black tracking-widest mb-1">Vehicle</p>
-                                                        <p className="text-lg font-bold text-slate-900">{locationInfo.truck?.truck_name || locationInfo.truck?.truckName || "N/A"}</p>
+                                                        <p className="text-base sm:text-lg font-bold text-slate-900">{locationInfo.truck?.truck_name || locationInfo.truck?.truckName || "N/A"}</p>
                                                         <p className="text-xs text-slate-500 font-medium">
                                                             {locationInfo.truck?.plate_number || locationInfo.truck?.plateNumber} • {locationInfo.truck?.fuel_type || locationInfo.truck?.fuelType || 'Fuel Type N/A'}
                                                         </p>
                                                     </div>
-                                                    <div className="flex-1 border-t sm:border-t-0 sm:border-l border-slate-200 pt-4 sm:pt-0 sm:pl-4">
+                                                    <div className="flex-1 w-full sm:w-auto border-t sm:border-t-0 sm:border-l border-slate-200 pt-4 sm:pt-0 sm:pl-4">
                                                         <p className="text-[10px] text-slate-400 uppercase font-black tracking-widest mb-1 flex items-center gap-1">
                                                             <Person fontSize="inherit" /> Driver
                                                         </p>
-                                                        <p className="text-lg font-bold text-slate-900">{locationInfo.driver?.username || locationInfo.driverName || "No driver assigned"}</p>
+                                                        <p className="text-base sm:text-lg font-bold text-slate-900">{locationInfo.driver?.username || locationInfo.driverName || "No driver assigned"}</p>
                                                         <p className="text-xs text-slate-500 font-medium">
                                                             {locationInfo.driver?.phone_number || "No contact info"}
                                                         </p>
                                                     </div>
-                                                    <div className="text-right border-t sm:border-t-0 sm:border-l border-slate-200 pt-4 sm:pt-0 sm:pl-4 w-full sm:w-auto">
+                                                    <div className="text-left sm:text-right border-t sm:border-t-0 sm:border-l border-slate-200 pt-4 sm:pt-0 sm:pl-4 w-full sm:w-auto">
                                                         <p className="text-[10px] text-slate-400 uppercase font-black tracking-widest mb-1">Consumption</p>
-                                                        <p className="text-2xl font-black text-blue-600">{fuelRequirement.finalFuelAmount || 0}<span className="text-sm ml-1 text-slate-400">L</span></p>
-                                                        <p className="text-xs font-bold text-slate-400 flex items-center justify-end gap-1 mt-1">
+                                                        <p className="text-xl sm:text-2xl font-black text-blue-600">{fuelRequirement.finalFuelAmount || 0}<span className="text-sm ml-1 text-slate-400">L</span></p>
+                                                        <p className="text-xs font-bold text-slate-400 flex items-center justify-start sm:justify-end gap-1 mt-1">
                                                             <LocalGasStation sx={{ fontSize: 12 }} />
                                                             {fuelRequirement.distance || 0} km total
                                                         </p>
@@ -304,13 +305,13 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({
                                         </section>
 
                                         <section>
-                                            <div className="flex items-center gap-3 mb-6">
-                                                <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600">
+                                            <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                                                <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600 shrink-0">
                                                     <RouteIcon fontSize="small" />
                                                 </div>
-                                                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">Route Plan & Segments</h3>
+                                                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Route Plan & Segments</h3>
                                             </div>
-                                            <div className="pl-11">
+                                            <div className="pl-0 sm:pl-11">
                                                 <div className="relative space-y-0 before:absolute before:inset-0 before:left-[7px] before:w-[2px] before:bg-slate-100">
                                                     {locationInfo.locations?.map((loc: any, idx: number) => {
                                                         const segmentStartTime = tripData?.tripStart && tripData?.tripStart[idx];
@@ -440,18 +441,18 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({
                                         </section>
 
                                         <section>
-                                            <div className="flex items-center gap-3 mb-6">
-                                                <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600">
+                                            <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                                                <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600 shrink-0">
                                                     <InventoryIcon fontSize="small" />
                                                 </div>
-                                                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">Inventory Items</h3>
+                                                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Inventory Items</h3>
                                             </div>
-                                            <div className="pl-11 grid gap-3">
+                                            <div className="pl-0 sm:pl-11 grid gap-3">
                                                 {inventoryItems.length > 0 ? (
                                                     inventoryItems.map((item: any, idx: number) => (
-                                                        <div key={idx} className="flex justify-between items-center p-4 bg-white border border-slate-100 rounded-xl hover:shadow-sm transition-shadow">
-                                                            <span className="text-slate-700 font-bold">{item.itemName}</span>
-                                                            <span className="text-xs px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg font-black uppercase tracking-wider">
+                                                        <div key={idx} className="flex justify-between items-center gap-2 p-3 sm:p-4 bg-white border border-slate-100 rounded-xl hover:shadow-sm transition-shadow">
+                                                            <span className="text-slate-700 font-bold text-sm truncate">{item.itemName}</span>
+                                                            <span className="text-xs px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg font-black uppercase tracking-wider shrink-0">
                                                                 {item.itemQuantity} {item.itemUnit}
                                                             </span>
                                                         </div>

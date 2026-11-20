@@ -3,6 +3,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useActiveDriversLocations } from '@/hooks/queries/useActiveDrivers';
 import ActiveDriversMap from '@/components/auth/active-drivers/ActiveDriversMap';
+import { MobileBottomSheet } from '@/components/auth/active-drivers/MobileBottomSheet';
 import { TripDetailModal } from '@/components/auth/trip-history/TripDetailModal';
 import { useTripDetail } from '@/hooks/queries';
 import { Loader2, Navigation, AlertCircle, Search, BatteryFull, BatteryMedium, BatteryWarning, Timer, Gauge } from 'lucide-react';
@@ -98,37 +99,37 @@ export default function ActiveDriversPage() {
                 <title>Active Drivers | Transport Admin</title>
             </Head>
 
-            <div className="flex flex-col h-[calc(100vh-0px)] overflow-hidden bg-[#f8fafc]">
-                <header className="flex-none bg-white border-b border-slate-200/90 px-6 py-4">
-                    <div className="flex items-center justify-between gap-4">
-                        <div>
-                            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                                <Navigation className="w-5 h-5 text-blue-600" />
-                                Active Drivers Map
+            <div className="flex flex-col h-[calc(100dvh-57px)] lg:h-screen overflow-hidden min-h-0 bg-[#f8fafc]">
+                <header className="flex-none bg-white border-b border-slate-200/90 px-4 py-2.5 sm:px-6 sm:py-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                        <div className="min-w-0">
+                            <h1 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                                <Navigation className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 shrink-0" />
+                                <span className="truncate">Active Drivers Map</span>
                             </h1>
-                            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            <p className="hidden sm:block text-xs sm:text-sm text-slate-500 mt-0.5">
                                 Real-time locations and live telemetry of all currently active trips.
                             </p>
                         </div>
-                        <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200/90 shadow-2xs">
-                            <span className="inline-flex items-center gap-1.5 text-blue-700 font-semibold text-xs px-1">
+                        <div className="flex items-center flex-wrap gap-1.5 sm:gap-2 bg-slate-50 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-slate-200/90 shadow-2xs self-start sm:self-auto">
+                            <span className="inline-flex items-center gap-1.5 text-blue-700 font-semibold text-[11px] sm:text-xs px-1">
                                 <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
                                 {onlineCount} Online &bull; {drivers.length} {drivers.length === 1 ? 'Trip' : 'Trips'}
                             </span>
                             {gpsOffCount > 0 && (
-                                <span className="inline-flex items-center gap-1.5 bg-rose-50 text-rose-600 border border-rose-200 px-2.5 py-0.5 rounded-full text-xs font-bold">
+                                <span className="inline-flex items-center gap-1 bg-rose-50 text-rose-600 border border-rose-200 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold">
                                     <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse"></span>
                                     {gpsOffCount} GPS Off
                                 </span>
                             )}
                             {stoppedCount > 0 && (
-                                <span className="inline-flex items-center gap-1.5 bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-xs font-bold">
+                                <span className="inline-flex items-center gap-1 bg-red-50 text-red-600 border border-red-200 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold">
                                     <span className="h-1.5 w-1.5 rounded-full bg-red-500"></span>
                                     {stoppedCount} Stopped
                                 </span>
                             )}
                             {offlineCount > 0 && (
-                                <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-600 border border-slate-200 px-2.5 py-0.5 rounded-full text-xs font-bold">
+                                <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-600 border border-slate-200 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold">
                                     <span className="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
                                     {offlineCount} Offline
                                 </span>
@@ -137,9 +138,9 @@ export default function ActiveDriversPage() {
                     </div>
                 </header>
 
-                <div className="flex-1 flex overflow-hidden p-5 gap-5">
+                <div className="flex-1 flex overflow-hidden min-h-0 p-0 lg:p-6 gap-0 lg:gap-5 relative">
                     {/* Map Area */}
-                    <div className="flex-1 relative bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div className="flex-1 relative bg-white lg:rounded-2xl lg:shadow-sm lg:border lg:border-slate-200/90 overflow-hidden min-h-0">
                         {isLoading ? (
                             <div className="absolute inset-0 flex items-center justify-center flex-col gap-3">
                                 <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
@@ -165,8 +166,8 @@ export default function ActiveDriversPage() {
                         )}
                     </div>
 
-                    {/* Sidebar List */}
-                    <div className="w-[410px] shrink-0 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    {/* Desktop Sidebar List */}
+                    <div className="hidden lg:flex w-[410px] shrink-0 flex-col bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
                         <div className="p-4 border-b border-slate-100">
                             <div className="flex items-center justify-between mb-3">
                                 <h2 className="font-bold text-slate-900 text-base tracking-tight">Driver Roster</h2>
@@ -353,6 +354,20 @@ export default function ActiveDriversPage() {
                         </div>
                     </div>
                 </div>
+
+                {/* Mobile Draggable 3-State Bottom Sheet */}
+                <MobileBottomSheet
+                    drivers={drivers}
+                    filteredDrivers={filteredDrivers}
+                    selectedDriverId={selectedDriverId}
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    onSelectDriver={(tripId) => setSelectedDriverId(tripId)}
+                    onViewTripDetails={(tripId) => setModalTripId(tripId)}
+                    getStoppedSeconds={getStoppedSeconds}
+                    getGpsOffTimer={getGpsOffTimer}
+                    formatLastSeen={formatLastSeen}
+                />
             </div>
 
             {/* Trip Detail Modal when clicked */}

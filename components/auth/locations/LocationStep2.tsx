@@ -45,7 +45,7 @@ export const LocationStep2 = ({ data, onBack, onComplete }: Step2Props) => {
                     <input
                         type="text"
                         placeholder="e.g., Manila Logistics Hub"
-                        className="w-full px-6 py-5 bg-white border border-slate-200 rounded-xl text-xl font-bold text-slate-900 outline-none focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all"
+                        className="w-full px-4 py-3.5 sm:px-6 sm:py-5 bg-white border border-slate-200 rounded-xl text-base sm:text-xl font-bold text-slate-900 outline-none focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         autoFocus
@@ -64,10 +64,10 @@ export const LocationStep2 = ({ data, onBack, onComplete }: Step2Props) => {
                 </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-8 border-t border-slate-100">
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-center gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-slate-100">
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 px-8 py-3 text-slate-500 hover:text-slate-900 font-bold transition-all rounded-full hover:bg-slate-50 cursor-pointer"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 text-slate-500 hover:text-slate-900 font-bold transition-all rounded-full hover:bg-slate-50 cursor-pointer"
                 >
                     <ArrowLeft className="w-5 h-5" />
                     Back to Map
@@ -76,7 +76,7 @@ export const LocationStep2 = ({ data, onBack, onComplete }: Step2Props) => {
                 <button
                     disabled={isSaving}
                     onClick={handleSave}
-                    className="flex items-center gap-3 px-12 py-4 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-full font-bold transition-all shadow-lg shadow-blue-100 active:scale-95 cursor-pointer"
+                    className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 sm:px-12 py-3.5 sm:py-4 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-full font-bold transition-all shadow-lg shadow-blue-100 active:scale-95 cursor-pointer"
                 >
                     {isSaving ? (
                         <>

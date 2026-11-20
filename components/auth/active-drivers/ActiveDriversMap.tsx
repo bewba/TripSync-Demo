@@ -376,7 +376,7 @@ export default function ActiveDriversMap({
     }, [isMapReady, drivers, hoveredDriverId, selectedDriverId, onSelectDriver, clockTick]);
 
     return (
-        <div className="relative w-full h-full bg-slate-100 rounded-xl overflow-hidden border border-slate-200 z-0 isolate">
+        <div className="relative w-full h-full bg-slate-100 lg:rounded-xl overflow-hidden lg:border lg:border-slate-200 z-0 isolate">
             <div ref={containerRef} className="w-full h-full" />
 
             {!isMapReady && (

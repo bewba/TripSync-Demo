@@ -72,7 +72,7 @@ export const LocationStep1 = ({ onNext, initialData }: Step1Props) => {
     };
 
     return (
-        <div className="relative h-[650px] w-full rounded-3xl overflow-hidden border border-slate-200 bg-white">
+        <div className="relative h-[calc(100dvh-230px)] min-h-[420px] sm:h-[650px] w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200 bg-white">
             {/* Map Container */}
             <div className="absolute inset-0 z-0">
                 <MapPicker 
@@ -83,19 +83,19 @@ export const LocationStep1 = ({ onNext, initialData }: Step1Props) => {
             </div>
 
             {/* Floating Search Bar */}
-            <div className="absolute top-6 left-6 right-6 z-10 flex justify-center">
-                <div className="relative w-full max-w-xl group bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 p-1 flex items-center gap-2">
-                    <div className="pl-4">
-                        <Search className="w-5 h-5 text-slate-400" />
+            <div className="absolute top-3 left-3 right-3 sm:top-6 sm:left-6 sm:right-6 z-10 flex justify-center">
+                <div className="relative w-full max-w-xl group bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 p-1 flex items-center gap-1.5 sm:gap-2">
+                    <div className="pl-3 sm:pl-4">
+                        <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
                     </div>
                     <input
                         type="text"
                         placeholder="Search for a location..."
-                        className="flex-1 py-4 bg-transparent text-slate-900 placeholder:text-slate-400 outline-none font-medium"
+                        className="flex-1 min-w-0 py-3 sm:py-4 bg-transparent text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-none font-medium"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
-                    <button className="px-6 py-3 bg-slate-900 hover:bg-black text-white rounded-xl font-bold transition-all active:scale-95 mr-1 cursor-pointer">
+                    <button className="px-4 sm:px-6 py-2.5 sm:py-3 bg-slate-900 hover:bg-black text-white rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 mr-0.5 sm:mr-1 cursor-pointer shrink-0">
                         Locate
                     </button>
                     {isLoading && (
@@ -108,8 +108,8 @@ export const LocationStep1 = ({ onNext, initialData }: Step1Props) => {
 
             {/* Confirm Location Card Overlay */}
             {selectedCoords && (
-                <div className="absolute bottom-6 left-6 z-10 w-80 animate-in slide-in-from-bottom-4 duration-300">
-                    <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200 shadow-2xl p-6">
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-auto z-10 sm:w-80 animate-in slide-in-from-bottom-4 duration-300">
+                    <div className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-slate-200 shadow-2xl p-4 sm:p-6">
                         <div className="flex items-center gap-3 mb-4">
                             <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
                                 <Navigation className="w-5 h-5" />

@@ -153,11 +153,11 @@ export const DownloadTrips = () => {
 
   return (
     <>
-      <div className="relative" ref={dropdownRef}>
+      <div className="relative w-full sm:w-auto" ref={dropdownRef}>
         <button
           onClick={() => !isBusy && setIsOpen(!isOpen)}
           disabled={isBusy}
-          className="flex items-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-2xl font-bold text-xs uppercase tracking-widest transition-all disabled:opacity-50"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-2xl font-bold text-xs uppercase tracking-widest transition-all disabled:opacity-50"
         >
           {isBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
           {isFetching ? 'Processing Logs...' : isHydrating ? (progressText || 'Compiling Trails...') : 'Generate Trip Report'}
@@ -165,7 +165,7 @@ export const DownloadTrips = () => {
         </button>
 
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 z-20 p-2 flex flex-col gap-1">
+          <div className="absolute right-0 left-0 sm:left-auto mt-2 sm:w-56 bg-white rounded-2xl shadow-xl border border-slate-100 z-20 p-2 flex flex-col gap-1">
             <button
               onClick={() => {
                 const todayStr = formatDate(new Date());

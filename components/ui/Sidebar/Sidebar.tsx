@@ -54,7 +54,7 @@ export const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
           </button>
         </div>
 
-        <nav className="flex-1 flex flex-col gap-y-1">
+        <nav className="flex-1 flex flex-col gap-y-1 overflow-y-auto">
           {navItems.map((item) => (
             <SidebarItem
               key={item.path}

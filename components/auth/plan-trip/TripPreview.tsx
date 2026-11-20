@@ -58,7 +58,7 @@ const TripPreview: React.FC<TripPreviewProps> = ({ data, onConfirm, onBack, isSu
                         <CalendarToday fontSize="small" className="text-blue-600" />
                         <h2 className="text-sm font-medium uppercase tracking-wider">General Information</h2>
                     </div>
-                    <div className="grid grid-cols-2 gap-y-4 px-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-1">
                         <InfoItem
                             label="Date & Time of Request"
                             value={requestInfo.requestDate && requestInfo.requestTime ? `${requestInfo.requestDate} • ${requestInfo.requestTime}` : '—'}
@@ -119,12 +119,12 @@ const TripPreview: React.FC<TripPreviewProps> = ({ data, onConfirm, onBack, isSu
                                 {locationInfo.driver?.full_name || locationInfo.driver?.username || locationInfo.driverName || "No driver selected"}
                             </p>
                         </div>
-                        <div className="text-right border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4 w-full sm:w-auto">
+                        <div className="text-left sm:text-right border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4 w-full sm:w-auto">
                             <p className="text-xs text-gray-500 uppercase font-bold tracking-tight">Est. Fuel Request</p>
                             <p className="text-xl font-bold text-blue-700">
                                 {estConsumption.toFixed(2)} L
                             </p>
-                            <p className="text-xs text-gray-500 italic mt-0.5 flex items-center justify-end gap-1">
+                            <p className="text-xs text-gray-500 italic mt-0.5 flex items-center justify-start sm:justify-end gap-1">
                                 <LocalGasStation sx={{ fontSize: 13 }} />
                                 {Number(totalDistance).toFixed(2)} km
                             </p>

@@ -13,7 +13,7 @@ interface StepHeaderProps {
 
 export function StepHeader({ currentStep }: StepHeaderProps) {
   return (
-    <div className="w-full py-8 mb-8">
+    <div className="w-full py-4 mb-4 sm:py-8 sm:mb-8">
       <div className="flex items-center justify-between relative max-w-2xl mx-auto">
         {STEPS.map((step, idx) => {
           const stepNumber = idx + 1;
