@@ -79,7 +79,7 @@ function MiniPhoneFrame({
   return (
     <div className={`flex flex-col items-center ${offsetClass} transition-transform duration-200 hover:-translate-y-1`}>
       {/* True Smartphone Aspect Ratio Chassis (Slim & Tall) */}
-      <div className="relative w-[170px] rounded-[30px] p-[5px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 shadow-[0_20px_40px_-12px_rgba(15,23,42,0.32),0_4px_12px_rgba(15,23,42,0.12)] ring-1 ring-slate-950/20">
+      <div className="relative w-[152px] sm:w-[170px] rounded-[28px] sm:rounded-[30px] p-[5px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 shadow-[0_20px_40px_-12px_rgba(15,23,42,0.32),0_4px_12px_rgba(15,23,42,0.12)] ring-1 ring-slate-950/20">
         {/* Subtle Hardware Side Buttons */}
         <span className="absolute -left-[2.5px] top-14 w-[2.5px] h-5 rounded-l bg-slate-700" aria-hidden="true" />
         <span className="absolute -left-[2.5px] top-22 w-[2.5px] h-7 rounded-l bg-slate-700" aria-hidden="true" />
@@ -128,12 +128,12 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-16 bg-[#e8eef5] border-t border-slate-300/80 py-20 sm:py-28 relative overflow-hidden"
+      className="scroll-mt-16 bg-[#e8eef5] border-t border-slate-300/80 py-16 sm:py-28 relative overflow-hidden"
     >
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
         {/* Clean Centered Header + Bulleted List */}
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-950 tracking-[-0.035em] leading-[1.08]">
+          <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black text-slate-950 tracking-[-0.035em] leading-[1.08]">
             An app on their phone.{' '}
             <span className="text-[#059669]">A tab in your browser.</span>
           </h2>
@@ -218,7 +218,7 @@ export default function HowItWorksSection() {
           {/* 3-Column Orbit Layout: Left Phones | Generous Arc Channel | Center Browser | Right Phones */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[192px_1fr_192px] gap-8 lg:gap-16 xl:gap-20 items-center">
             {/* LEFT ORBIT: 2 Real TripSync Driver App Screens */}
-            <div className="flex flex-row lg:flex-col items-center justify-center gap-5 sm:gap-8 lg:gap-7">
+            <div className="flex flex-wrap sm:flex-nowrap flex-row lg:flex-col items-center justify-center gap-4 sm:gap-8 lg:gap-7">
               {/* Phone 1: Trip in Progress */}
               <MiniPhoneFrame driver="Juan · Android" offsetClass="lg:-translate-x-2" statusBg="bg-white">
                 <div className="bg-white border-b border-slate-100 px-3 py-1.5 flex items-center justify-between">
@@ -401,17 +401,17 @@ export default function HowItWorksSection() {
                   {/* Right Main Workspace */}
                   <div className="flex-1 min-w-0 flex flex-col">
                     {/* Page Header Bar */}
-                    <div className="bg-white border-b border-slate-200 px-5 py-3.5 flex items-center justify-between gap-3">
+                    <div className="bg-white border-b border-slate-200 px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight flex items-center gap-2">
                           <Navigation className="w-4 h-4 text-blue-600 shrink-0" />
                           Active Drivers Map
                         </h3>
-                        <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                        <p className="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">
                           Real-time locations of all currently active trips.
                         </p>
                       </div>
-                      <div className="flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg font-semibold text-xs border border-blue-100 shrink-0">
+                      <div className="flex items-center gap-2 bg-blue-50 text-blue-700 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-semibold text-[11px] sm:text-xs border border-blue-100 shrink-0">
                         <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                         2 Online &bull; 3 Active
                       </div>
@@ -496,7 +496,7 @@ export default function HowItWorksSection() {
             </div>
 
             {/* RIGHT ORBIT: 2 Real TripSync Driver App Screens */}
-            <div className="flex flex-row lg:flex-col items-center justify-center gap-5 sm:gap-8 lg:gap-7">
+            <div className="flex flex-wrap sm:flex-nowrap flex-row lg:flex-col items-center justify-center gap-4 sm:gap-8 lg:gap-7">
               {/* Phone 3: Trip Assigned */}
               <MiniPhoneFrame driver="Arnel · Android" offsetClass="lg:translate-x-2" statusBg="bg-white">
                 <div className="bg-white border-b border-slate-100 px-3 py-1.5">

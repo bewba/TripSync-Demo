@@ -177,12 +177,12 @@ export default function LandingPlanTripPreview() {
   return (
     <div className="bg-slate-50 flex flex-col items-center pt-3 pb-3 select-none">
       {/* Screen selector pills (same as Driver app card) */}
-      <div className="flex items-center gap-1 mb-2 bg-slate-100 p-0.5 rounded-xl border border-slate-200/80">
+      <div className="flex flex-wrap items-center justify-center gap-1 mb-2 mx-2 bg-slate-100 p-0.5 rounded-xl border border-slate-200/80 max-w-[calc(100%-1rem)]">
         {SCREENS.map((s, idx) => (
           <button
             key={s.label}
             onClick={() => setScreen(idx)}
-            className={`px-2.5 py-1 text-[9px] font-bold rounded-lg transition-all cursor-pointer ${
+            className={`px-2 sm:px-2.5 py-1 text-[9px] font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
               screen === idx ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-400 hover:text-slate-700'
             }`}
           >
@@ -191,9 +191,9 @@ export default function LandingPlanTripPreview() {
         ))}
       </div>
 
-      {/* Fixed-height page (no scrolling) */}
-      <div className="w-full h-[470px] overflow-hidden relative">
-        <div className="px-4 sm:px-6 max-w-3xl mx-auto flex flex-col items-center" style={{ zoom: 0.78 }}>
+      {/* Fixed-height page on desktop, scrollable/responsive on mobile */}
+      <div className="w-full h-[460px] sm:h-[470px] overflow-y-auto overflow-x-hidden sm:overflow-hidden relative">
+        <div className="px-3 sm:px-6 max-w-3xl mx-auto flex flex-col items-center sm:[zoom:0.78]">
           {/* ── StepHeader ── */}
           <div className="w-full max-w-2xl">
             <div className="w-full pt-2 pb-5 mb-4">
@@ -425,9 +425,9 @@ export default function LandingPlanTripPreview() {
                     </motion.div>
 
                     <motion.div {...fade(3)} className="flex items-center">
-                      <div className="ml-auto px-12 py-3.5 bg-secondary text-on-secondary rounded-lg font-headline font-bold text-lg flex items-center justify-center gap-3">
+                      <div className="w-full sm:w-auto sm:ml-auto px-5 sm:px-12 py-3 sm:py-3.5 bg-secondary text-on-secondary rounded-lg font-headline font-bold text-sm sm:text-lg flex items-center justify-center gap-2 sm:gap-3">
                         Continue to Trip Preview
-                        <ArrowRight className="w-5 h-5" />
+                        <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                     </motion.div>
                   </div>
@@ -509,14 +509,14 @@ export default function LandingPlanTripPreview() {
                       </div>
                     </motion.section>
 
-                    <motion.div {...fade(3)} className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 px-4 py-3 text-secondary font-headline font-bold text-lg">
-                        <ArrowLeft className="w-5 h-5" />
+                    <motion.div {...fade(3)} className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-secondary font-headline font-bold text-sm sm:text-lg">
+                        <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
                         Back
                       </div>
-                      <div className="px-12 py-3.5 bg-secondary text-on-secondary rounded-lg font-headline font-bold text-lg flex items-center justify-center gap-3">
+                      <div className="px-5 sm:px-12 py-2.5 sm:py-3.5 bg-secondary text-on-secondary rounded-lg font-headline font-bold text-sm sm:text-lg flex items-center justify-center gap-2 sm:gap-3">
                         Submit Trip Request
-                        <ArrowRight className="w-5 h-5" />
+                        <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                     </motion.div>
                   </div>

@@ -451,7 +451,7 @@ export default function LandingAnalyticsChart({ compact = false }: LandingAnalyt
         </div>
 
         {/* Right: Metric Switcher (Fuel Consumed & Distance Covered) aligned to same height */}
-        <div className="shrink-0">
+        <div className="w-full sm:w-auto shrink-0">
           <span
             className={`block font-bold uppercase tracking-wider text-slate-400 ${
               compact ? 'text-[8px] mb-0.5' : 'text-[10px] mb-1'

@@ -491,24 +491,24 @@ export default function LandingHeroMap() {
   return (
     <div className="w-full bg-white rounded-2xl border border-slate-200/90 shadow-2xl overflow-hidden flex flex-col">
       {/* Top Header: matches demo active drivers page */}
-      <div className="bg-white border-b border-slate-100 px-4 sm:px-5 py-3 flex items-center justify-between text-xs select-none">
+      <div className="bg-white border-b border-slate-100 px-3.5 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 text-xs select-none">
         <div className="flex items-center gap-2">
-          <Navigation className="w-4 h-4 text-emerald-600" />
-          <span className="text-slate-900 font-bold text-sm tracking-tight">Active Drivers Map</span>
+          <Navigation className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span className="text-slate-900 font-bold text-xs sm:text-sm tracking-tight">Active Drivers Map</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg font-semibold text-xs border border-blue-100 shadow-2xs">
-            <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
-            {onlineCount} Online &bull; {stoppedCount} Stopped &bull; {activeTripsCount} Active Trips
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-blue-50 text-blue-700 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-semibold text-[11px] sm:text-xs border border-blue-100 shadow-2xs">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span className="whitespace-nowrap">{onlineCount} Online &bull; {stoppedCount} Stopped &bull; {activeTripsCount} Active</span>
           </div>
         </div>
       </div>
 
       {/* Main Container: Map Viewport + Active Drivers Sidebar */}
-      <div className="flex flex-col md:flex-row h-[500px] sm:h-[540px] lg:h-[560px] xl:h-[600px] bg-slate-100 overflow-hidden isolate relative">
+      <div className="flex flex-col md:flex-row h-auto md:h-[540px] lg:h-[560px] xl:h-[600px] bg-slate-100 overflow-hidden isolate relative">
         {/* Map Viewport */}
-        <div className="flex-1 h-[290px] md:h-full relative order-1">
+        <div className="w-full md:flex-1 h-[280px] sm:h-[320px] md:h-full relative order-1">
           <div ref={containerRef} className="w-full h-full z-0" />
 
           {!isMapReady && (
@@ -532,7 +532,7 @@ export default function LandingHeroMap() {
         </div>
 
         {/* Sidebar Roster: Matches /auth/active-drivers driver roster list */}
-        <div className="w-full md:w-64 lg:w-72 bg-white border-t md:border-t-0 md:border-l border-slate-200/90 flex flex-col order-2 h-[170px] md:h-full">
+        <div className="w-full md:w-64 lg:w-72 bg-white border-t md:border-t-0 md:border-l border-slate-200/90 flex flex-col order-2 h-[230px] sm:h-[250px] md:h-full">
           {/* Sidebar Header & Search */}
           <div className="p-3 border-b border-slate-100 bg-slate-50/60">
             <div className="mb-2">

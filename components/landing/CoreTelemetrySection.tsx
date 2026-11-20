@@ -116,16 +116,16 @@ export default function CoreTelemetrySection() {
   };
 
   return (
-    <section id="features" className="scroll-mt-16 bg-[#f1f5f9] border-t border-slate-300/80 pt-16 sm:pt-20 pb-24 sm:pb-32 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section id="features" className="scroll-mt-16 bg-[#f1f5f9] border-t border-slate-300/80 pt-14 sm:pt-20 pb-16 sm:pb-32 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
 
         {/* Section Header */}
-        <div className="max-w-2xl mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-950 tracking-[-0.03em] leading-tight">
+        <div className="max-w-2xl mb-10 sm:mb-16">
+          <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-950 tracking-[-0.03em] leading-tight">
             Everything you need to{' '}
             <span className="text-[#059669]">monitor, assign, and audit</span> your fleet
           </h2>
-          <p className="mt-3.5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="mt-3 sm:mt-3.5 text-sm sm:text-lg text-slate-600 leading-relaxed font-normal">
             Built for easy admin monitoring, real-time highway tracking, and strict fuel audit compliance.
           </p>
         </div>
@@ -379,10 +379,10 @@ export default function CoreTelemetrySection() {
                 ].map((row, idx) => (
                   <div
                     key={idx}
-                    className="px-3.5 py-2 flex items-center justify-between hover:bg-slate-50/80 transition-colors cursor-pointer text-left"
+                    className="px-3.5 py-2.5 sm:py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/80 transition-colors cursor-pointer text-left"
                   >
                     {/* Left: Route, Truck, Status, Metrics columns */}
-                    <div className="grid grid-cols-4 gap-2 sm:gap-3 flex-1 min-w-0 pr-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 flex-1 min-w-0 sm:pr-2">
                       {/* ROUTE */}
                       <div className="flex flex-col min-w-0">
                         <span className="text-[7.5px] text-slate-400 uppercase font-bold tracking-wider">
@@ -429,19 +429,23 @@ export default function CoreTelemetrySection() {
                     </div>
 
                     {/* Right: REQUESTED & SCHEDULED dates */}
-                    <div className="text-right shrink-0 flex flex-col items-end">
-                      <span className="text-[7px] text-slate-400 uppercase font-bold tracking-wider">
-                        REQUESTED
-                      </span>
-                      <span className="text-[8.5px] font-semibold text-slate-700 leading-tight">
-                        {row.requested}
-                      </span>
-                      <span className="text-[7px] text-blue-600 uppercase font-bold tracking-wider mt-0.5">
-                        SCHEDULED
-                      </span>
-                      <span className="text-[8px] font-bold text-blue-600 leading-tight">
-                        {row.scheduled}
-                      </span>
+                    <div className="text-left sm:text-right shrink-0 flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 sm:gap-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                      <div>
+                        <span className="text-[7px] text-slate-400 uppercase font-bold tracking-wider block">
+                          REQUESTED
+                        </span>
+                        <span className="text-[8.5px] font-semibold text-slate-700 leading-tight block">
+                          {row.requested}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[7px] text-blue-600 uppercase font-bold tracking-wider sm:mt-0.5 block">
+                          SCHEDULED
+                        </span>
+                        <span className="text-[8px] font-bold text-blue-600 leading-tight block">
+                          {row.scheduled}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -616,7 +620,7 @@ export default function CoreTelemetrySection() {
             {/* App embed: smartphone mockup with authentic Driver App UI */}
             <div className="mx-4 mb-4 flex flex-col items-center justify-center py-1 flex-1">
               {/* Screen Selector Pills */}
-              <div className="flex items-center gap-1 mb-2.5 bg-slate-100 p-0.5 rounded-xl border border-slate-200/80">
+              <div className="flex flex-wrap items-center justify-center gap-1 mb-2.5 bg-slate-100 p-0.5 rounded-xl border border-slate-200/80 max-w-full">
                 {[
                   { label: 'Assigned Trips', idx: 0 },
                   { label: 'Trip Details', idx: 1 },
