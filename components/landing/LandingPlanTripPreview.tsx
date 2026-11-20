@@ -191,8 +191,8 @@ export default function LandingPlanTripPreview() {
         ))}
       </div>
 
-      {/* Fixed-height page on desktop, scrollable/responsive on mobile */}
-      <div className="w-full h-[460px] sm:h-[470px] overflow-y-auto overflow-x-hidden sm:overflow-hidden relative">
+      {/* Fixed-height page on desktop, compact scrollable on mobile */}
+      <div className="w-full h-[360px] sm:h-[470px] overflow-y-auto overflow-x-hidden sm:overflow-hidden relative">
         <div className="px-3 sm:px-6 max-w-3xl mx-auto flex flex-col items-center sm:[zoom:0.78]">
           {/* ── StepHeader ── */}
           <div className="w-full max-w-2xl">

@@ -327,6 +327,26 @@ export default function HowItWorksSection() {
               </MiniPhoneFrame>
             </div>
 
+            {/* Mobile Connector Arcs: Top 2 Phones -> Center Browser */}
+            <div className="flex lg:hidden justify-center -my-4 pointer-events-none select-none" aria-hidden="true">
+              <svg viewBox="0 0 260 44" className="w-64 h-11 overflow-visible">
+                <g fill="none" stroke="#94a3b8" strokeWidth="1.75" strokeDasharray="5 5" strokeOpacity="0.75">
+                  <path id="mob-arc-tl" d="M 48 0 C 48 22, 108 22, 108 44" />
+                  <path id="mob-arc-tr" d="M 212 0 C 212 22, 152 22, 152 44" />
+                </g>
+                <circle r="3.5" fill="#059669">
+                  <animateMotion dur="2.2s" repeatCount="indefinite">
+                    <mpath href="#mob-arc-tl" />
+                  </animateMotion>
+                </circle>
+                <circle r="3.5" fill="#2563eb">
+                  <animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite">
+                    <mpath href="#mob-arc-tr" />
+                  </animateMotion>
+                </circle>
+              </svg>
+            </div>
+
             {/* CENTER HUB: Large, Polished TripSync Web App Browser Window */}
             <div className="min-w-0">
               <div className="rounded-2xl bg-white border border-slate-300/80 ring-1 ring-slate-900/5 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22),0_4px_14px_rgba(15,23,42,0.06)] overflow-hidden">
@@ -493,6 +513,26 @@ export default function HowItWorksSection() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Mobile Connector Arcs: Center Browser -> Bottom 2 Phones */}
+            <div className="flex lg:hidden justify-center -my-4 pointer-events-none select-none" aria-hidden="true">
+              <svg viewBox="0 0 260 44" className="w-64 h-11 overflow-visible">
+                <g fill="none" stroke="#94a3b8" strokeWidth="1.75" strokeDasharray="5 5" strokeOpacity="0.75">
+                  <path id="mob-arc-bl" d="M 108 0 C 108 22, 48 22, 48 44" />
+                  <path id="mob-arc-br" d="M 152 0 C 152 22, 212 22, 212 44" />
+                </g>
+                <circle r="3.5" fill="#059669">
+                  <animateMotion dur="2.3s" begin="0.3s" repeatCount="indefinite">
+                    <mpath href="#mob-arc-bl" />
+                  </animateMotion>
+                </circle>
+                <circle r="3.5" fill="#2563eb">
+                  <animateMotion dur="2.1s" begin="0.8s" repeatCount="indefinite">
+                    <mpath href="#mob-arc-br" />
+                  </animateMotion>
+                </circle>
+              </svg>
             </div>
 
             {/* RIGHT ORBIT: 2 Real TripSync Driver App Screens */}

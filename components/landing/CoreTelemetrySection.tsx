@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -43,6 +43,38 @@ import {
 
 export default function CoreTelemetrySection() {
   const [selectedDriverId, setSelectedDriverId] = useState('juan');
+  const bentoScrollRef = useRef<HTMLDivElement>(null);
+  const [activeBentoIdx, setActiveBentoIdx] = useState(0);
+
+  const handleBentoScroll = () => {
+    const el = bentoScrollRef.current;
+    if (!el) return;
+    const children = Array.from(el.children) as HTMLElement[];
+    if (children.length === 0) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let closest = 0;
+    let minDiff = Infinity;
+    children.forEach((child, idx) => {
+      const childCenter = child.offsetLeft + child.offsetWidth / 2;
+      const diff = Math.abs(childCenter - center);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = idx;
+      }
+    });
+    setActiveBentoIdx(closest);
+  };
+
+  const scrollToBentoCard = (idx: number) => {
+    const el = bentoScrollRef.current;
+    if (!el) return;
+    const child = el.children[idx] as HTMLElement | undefined;
+    if (child) {
+      const targetLeft = child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2;
+      el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      setActiveBentoIdx(idx);
+    }
+  };
 
   // Stable callback — won't change on re-renders, prevents map from re-initializing
   const handleSelectDriver = useCallback((id: string) => setSelectedDriverId(id), []);
@@ -84,8 +116,12 @@ export default function CoreTelemetrySection() {
     return () => clearInterval(timer);
   }, []);
 
-  // ─── Shared card styles ─────────────────────────────────────────────────────
-  const CARD = "group bg-white rounded-2xl border border-slate-200/80 shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out flex flex-col justify-between overflow-hidden";
+  // ─── Shared card styles (center-focused pop-out carousel on mobile, Bento grid on md+) ─
+  const CARD_BASE = "group bg-white rounded-2xl border flex flex-col justify-between overflow-hidden w-[82vw] sm:w-[74vw] max-w-[420px] md:max-w-none md:w-auto h-[460px] md:h-auto shrink-0 snap-center transition-all duration-300 ease-out md:scale-100 md:opacity-100 md:border-slate-200/80 md:shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] md:hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)]";
+  const getMobileCardState = (idx: number) =>
+    activeBentoIdx === idx
+      ? "scale-100 opacity-100 z-10 border-slate-300/90 shadow-[0_20px_44px_-10px_rgba(15,23,42,0.24),0_8px_18px_-4px_rgba(15,23,42,0.12)] ring-1 ring-slate-300/60"
+      : "scale-[0.92] opacity-65 z-0 border-slate-200/80 shadow-sm";
 
   // ─── Shared app "window chrome" header ──────────────────────────────────────
   const AppHeader = ({ title, subtitle, badge, badgeColor = 'blue' }: {
@@ -130,19 +166,26 @@ export default function CoreTelemetrySection() {
           </p>
         </div>
 
-        {/* Bento Grid inspired by Stripe with small gaps & smaller modern rounding */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        {/* Center-focused horizontal carousel on mobile (active card pops out), Bento Grid on md+ */}
+        <div
+          ref={bentoScrollRef}
+          onScroll={handleBentoScroll}
+          className="flex md:grid md:grid-cols-12 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-[9vw] sm:-mx-8 sm:px-[13vw] md:mx-0 md:px-0 gap-3 sm:gap-5 py-3 md:py-0 scrollbar-hide items-center md:items-stretch"
+        >
 
 
           {/* ═══════════════════════════════════════════════════════════
               CARD 1 — TRACK DRIVERS (WIDE: 7 COLS)
               Embed: Active Drivers Map + Live Driver Roster
           ═══════════════════════════════════════════════════════════ */}
-          <div className={`${CARD} md:col-span-12 lg:col-span-7`}>
+          <div className={`${CARD_BASE} ${getMobileCardState(0)} md:col-span-12 lg:col-span-7`}>
             {/* Card title row */}
-            <div className="px-6 pt-5 pb-3 flex items-start justify-between gap-3">
+            <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Track drivers</h3>
+                <div className="flex items-center gap-2">
+                  <span className="md:hidden text-[10px] font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">01/06</span>
+                  <h3 className="text-base sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Track drivers</h3>
+                </div>
                 <p className="text-xs text-slate-500 mt-0.5">Live highway positions, active speeds, and stoppage detection.</p>
               </div>
               <Link href="/auth/active-drivers" aria-label="Open Active Drivers" className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors shrink-0">
@@ -151,13 +194,13 @@ export default function CoreTelemetrySection() {
             </div>
 
             {/* App window embed */}
-            <div className="mx-4 mb-4 rounded-lg overflow-hidden border border-slate-200 shadow-2xs flex flex-col flex-1">
+            <div className="mx-3 sm:mx-4 mb-3 sm:mb-4 rounded-lg overflow-hidden border border-slate-200 shadow-2xs flex flex-col flex-1">
               <AppHeader title="Active Drivers Map" subtitle="Real-time locations of all currently active trips." badge="3 Online · 3 Active" />
 
               {/* Map + Roster split — matching the actual app layout */}
-              <div className="bg-slate-50 p-3 flex flex-col sm:flex-row gap-3 flex-1">
+              <div className="bg-slate-50 p-2.5 sm:p-3 flex flex-col sm:flex-row gap-2.5 sm:gap-3 flex-1">
                 {/* Real interactive/dynamic map area */}
-                <div className="flex-1 min-h-[210px] sm:min-h-[230px] rounded-lg relative overflow-hidden flex flex-col">
+                <div className="flex-1 min-h-[180px] sm:min-h-[230px] rounded-lg relative overflow-hidden flex flex-col pointer-events-none select-none">
                   <TrackDriversMiniMap
                     selectedDriverId={selectedDriverId}
                     onSelectDriver={handleSelectDriver}
@@ -243,10 +286,13 @@ export default function CoreTelemetrySection() {
               CARD 2 — TRACK FUEL (COMPACT: 5 COLS)
               Embed: Analytics page chart chrome matching Card 3
           ═══════════════════════════════════════════════════════════ */}
-          <div className={`${CARD} md:col-span-12 lg:col-span-5`}>
-            <div className="px-6 pt-5 pb-3 flex items-start justify-between gap-3">
+          <div className={`${CARD_BASE} ${getMobileCardState(1)} md:col-span-12 lg:col-span-5`}>
+            <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Track fuel</h3>
+                <div className="flex items-center gap-2">
+                  <span className="md:hidden text-[10px] font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">02/06</span>
+                  <h3 className="text-base sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Track fuel</h3>
+                </div>
                 <p className="text-xs text-slate-500 mt-0.5">Real-time fuel consumption &amp; mileage analytics.</p>
               </div>
               <Link href="/auth/analytics" aria-label="Open Analytics" className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors shrink-0">
@@ -255,7 +301,7 @@ export default function CoreTelemetrySection() {
             </div>
 
             {/* App window embed: Analytics page */}
-            <div className="mx-4 mb-4 rounded-lg overflow-hidden border border-slate-200 shadow-2xs flex flex-col flex-1 bg-white">
+            <div className="mx-3 sm:mx-4 mb-3 sm:mb-4 rounded-lg overflow-hidden border border-slate-200 shadow-2xs flex flex-col flex-1 bg-white">
               <AppHeader title="Fleet Analytics" subtitle="Fuel consumed, distance, and efficiency metrics." />
 
               <div className="flex-1 flex flex-col bg-slate-50">
@@ -269,10 +315,13 @@ export default function CoreTelemetrySection() {
               CARD 4 — TRIP HISTORY (MEDIUM-WIDE: 5 COLS)
               Embed: Authentic Trip History page table chrome
           ═══════════════════════════════════════════════════════════ */}
-          <div className={`${CARD} md:col-span-6 lg:col-span-5`}>
-            <div className="px-6 pt-5 pb-3 flex items-start justify-between gap-3">
+          <div className={`${CARD_BASE} ${getMobileCardState(2)} md:col-span-6 lg:col-span-5`}>
+            <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Trip history</h3>
+                <div className="flex items-center gap-2">
+                  <span className="md:hidden text-[10px] font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">03/06</span>
+                  <h3 className="text-base sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Trip history</h3>
+                </div>
                 <p className="text-xs text-slate-500 mt-0.5">Audit logs, stoppage flags, and route archives.</p>
               </div>
               <Link href="/auth/trip-history" aria-label="Open Trip History" className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors shrink-0">
@@ -281,7 +330,7 @@ export default function CoreTelemetrySection() {
             </div>
 
             {/* App window embed: Trip History page */}
-            <div className="mx-4 mb-4 rounded-xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col flex-1 bg-white">
+            <div className="mx-3 sm:mx-4 mb-3 sm:mb-4 rounded-xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col flex-1 bg-white">
               {/* Page header */}
               <div className="bg-white px-3.5 pt-3 pb-2 flex items-center justify-between">
                 <div>
@@ -458,10 +507,13 @@ export default function CoreTelemetrySection() {
               CARD 5 — TRIP REPORTS (COMPACT: 3 COLS)
               Embed: Authentic Fleet Trip History Report
           ═══════════════════════════════════════════════════════════ */}
-          <div className={`${CARD} md:col-span-6 lg:col-span-3`}>
-            <div className="px-6 pt-5 pb-3 flex items-start justify-between gap-3">
+          <div className={`${CARD_BASE} ${getMobileCardState(3)} md:col-span-6 lg:col-span-3`}>
+            <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Trip reports</h3>
+                <div className="flex items-center gap-2">
+                  <span className="md:hidden text-[10px] font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">04/06</span>
+                  <h3 className="text-base sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Trip reports</h3>
+                </div>
                 <p className="text-xs text-slate-500 mt-0.5">Instant PDF manifests &amp; fuel audit reports.</p>
               </div>
               <Link href="/auth/trip-history" aria-label="Generate Reports" className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors shrink-0">
@@ -470,7 +522,7 @@ export default function CoreTelemetrySection() {
             </div>
 
             {/* App window embed: authentic print report document */}
-            <div className="mx-4 mb-4 rounded-xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col flex-1 bg-white">
+            <div className="mx-3 sm:mx-4 mb-3 sm:mb-4 rounded-xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col flex-1 bg-white">
               {/* Modal-style window header */}
               <div className="bg-white border-b border-slate-100 px-3 py-2 flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
@@ -606,10 +658,13 @@ export default function CoreTelemetrySection() {
               CARD 6 — DRIVER APP (BIGGER: 4 COLS)
               Embed: Smartphone frame with authentic driver app UI
           ═══════════════════════════════════════════════════════════ */}
-          <div className={`${CARD} md:col-span-12 lg:col-span-4`}>
-            <div className="px-6 pt-5 pb-3 flex items-start justify-between gap-3">
+          <div className={`${CARD_BASE} ${getMobileCardState(4)} md:col-span-12 lg:col-span-4`}>
+            <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Driver app</h3>
+                <div className="flex items-center gap-2">
+                  <span className="md:hidden text-[10px] font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">05/06</span>
+                  <h3 className="text-base sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Driver app</h3>
+                </div>
                 <p className="text-xs text-slate-500 mt-0.5">Mobile companion for routes &amp; slips.</p>
               </div>
               <Link href="/auth/active-drivers" aria-label="Explore Driver App" className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors shrink-0">
@@ -618,7 +673,7 @@ export default function CoreTelemetrySection() {
             </div>
 
             {/* App embed: smartphone mockup with authentic Driver App UI */}
-            <div className="mx-4 mb-4 flex flex-col items-center justify-center py-1 flex-1">
+            <div className="mx-3 sm:mx-4 mb-3 sm:mb-4 flex flex-col items-center justify-center py-1 flex-1">
               {/* Screen Selector Pills */}
               <div className="flex flex-wrap items-center justify-center gap-1 mb-2.5 bg-slate-100 p-0.5 rounded-xl border border-slate-200/80 max-w-full">
                 {[
@@ -903,11 +958,14 @@ export default function CoreTelemetrySection() {
               CARD 3 — DISPATCH TRIPS IN SECONDS (FULL-WIDTH: 12 COLS)
               Authentic /auth/plan-trip 2-step stepper and preview embed
           ═══════════════════════════════════════════════════════════ */}
-          <div className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out flex flex-col overflow-hidden md:col-span-12 lg:col-span-12">
+          <div className={`${CARD_BASE} ${getMobileCardState(5)} md:col-span-12 lg:col-span-12`}>
             {/* Title row */}
-            <div className="px-6 pt-5 pb-3 flex items-start justify-between gap-3">
+            <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Assign trips in seconds</h3>
+                <div className="flex items-center gap-2">
+                  <span className="md:hidden text-[10px] font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">06/06</span>
+                  <h3 className="text-base sm:text-xl font-bold text-slate-950 tracking-tight leading-snug">Assign trips in seconds</h3>
+                </div>
                 <p className="text-xs text-slate-500 mt-0.5">Two-step workflow: configure route &amp; fleet, review auto-computed fuel, and send to your driver instantly.</p>
               </div>
               <Link href="/auth/plan-trip" aria-label="Open Plan Trip" className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors shrink-0">
@@ -916,11 +974,28 @@ export default function CoreTelemetrySection() {
             </div>
 
             {/* App window embed — replica of the real /auth/plan-trip page (scrollable, auto-plays) */}
-            <div className="mx-4 mb-4 rounded-lg overflow-hidden border border-slate-200 shadow-2xs flex flex-col bg-white">
+            <div className="mx-3 sm:mx-4 mb-3 sm:mb-4 rounded-lg overflow-hidden border border-slate-200 shadow-2xs flex flex-col flex-1 min-h-0 bg-white">
               <LandingPlanTripPreview />
             </div>
           </div>
 
+        </div>
+
+        {/* Mobile Carousel Progress Dots */}
+        <div className="mt-4 flex md:hidden items-center justify-center gap-2">
+          {['Track drivers', 'Track fuel', 'Trip history', 'Trip reports', 'Driver app', 'Assign trips'].map((label, idx) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => scrollToBentoCard(idx)}
+              aria-label={`View ${label}`}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                activeBentoIdx === idx
+                  ? 'w-7 bg-[#059669]'
+                  : 'w-2 bg-slate-300 hover:bg-slate-400'
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -70,7 +70,7 @@ function ScrollReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.02 }
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
@@ -126,6 +126,66 @@ const heroWordVariants = {
 export default function LandingPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const preventsScrollRef = useRef<HTMLDivElement>(null);
+  const [activePreventsIdx, setActivePreventsIdx] = useState(0);
+  const [isPreventsPaused, setIsPreventsPaused] = useState(false);
+  const [isPreventsInView, setIsPreventsInView] = useState(false);
+
+  useEffect(() => {
+    const el = preventsScrollRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsPreventsInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isPreventsInView || isPreventsPaused) return;
+    const timer = setInterval(() => {
+      if (window.innerWidth >= 1024) return;
+      setActivePreventsIdx((prev) => {
+        const next = (prev + 1) % 3;
+        const el = preventsScrollRef.current;
+        const child = el?.children[next] as HTMLElement | undefined;
+        if (el && child) {
+          el.scrollTo({ left: child.offsetLeft - 16, behavior: 'smooth' });
+        }
+        return next;
+      });
+    }, 7000);
+    return () => clearInterval(timer);
+  }, [isPreventsInView, isPreventsPaused, activePreventsIdx]);
+
+  const handlePreventsScroll = () => {
+    const el = preventsScrollRef.current;
+    if (!el) return;
+    const children = Array.from(el.children) as HTMLElement[];
+    if (children.length === 0) return;
+    const scrollLeft = el.scrollLeft;
+    let closest = 0;
+    let minDiff = Infinity;
+    children.forEach((child, idx) => {
+      const diff = Math.abs(child.offsetLeft - el.offsetLeft - scrollLeft);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = idx;
+      }
+    });
+    setActivePreventsIdx(closest);
+  };
+
+  const scrollToPreventsCard = (idx: number) => {
+    const el = preventsScrollRef.current;
+    if (!el) return;
+    const child = el.children[idx] as HTMLElement | undefined;
+    if (child) {
+      el.scrollTo({ left: child.offsetLeft - 16, behavior: 'smooth' });
+      setActivePreventsIdx(idx);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#f1f5f9] text-slate-900 selection:bg-slate-900 selection:text-white flex flex-col">
@@ -423,11 +483,20 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="space-y-8 sm:space-y-14">
+            {/* Horizontal snap-scroll deck with next-card peek on mobile/tablet, vertical stack on lg+ */}
+            <div
+              ref={preventsScrollRef}
+              onScroll={handlePreventsScroll}
+              onTouchStart={() => setIsPreventsPaused(true)}
+              onTouchEnd={() => setTimeout(() => setIsPreventsPaused(false), 4000)}
+              onMouseEnter={() => setIsPreventsPaused(true)}
+              onMouseLeave={() => setIsPreventsPaused(false)}
+              className="flex lg:block overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 sm:scroll-px-8 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 gap-4 sm:gap-6 lg:gap-0 lg:space-y-14 pb-4 lg:pb-0 scrollbar-hide items-stretch"
+            >
               {/* Card 1: Unauthorized Stoppages */}
-              <ScrollReveal delay={0}>
-                <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+              <ScrollReveal delay={0} className="w-[86vw] sm:w-[80vw] max-w-[560px] lg:max-w-none lg:w-full shrink-0 snap-start flex">
+                <div className="w-full h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center flex-1">
                     {/* Left: Authentic Active Drivers App Embed (No floating pills) */}
                     <div className="lg:col-span-7">
                       {/* App Window Frame (Styled exactly like /auth/active-drivers) */}
@@ -452,7 +521,7 @@ export default function LandingPage() {
                         {/* Map & Roster Split Layout (Matches /auth/active-drivers) */}
                         <div className="p-3 sm:p-4 bg-slate-50 flex flex-col md:flex-row gap-3.5">
                           {/* Live Leaflet Map Area */}
-                          <div className="flex-1 h-72 min-h-[260px] bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden">
+                          <div className="w-full md:flex-1 h-48 sm:h-60 md:h-72 bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden shrink-0 pointer-events-none select-none">
                             <LandingStoppageMap />
                           </div>
 
@@ -529,9 +598,9 @@ export default function LandingPage() {
 
 
               {/* Card 2: GPS Signal Cutoffs & Tampering */}
-              <ScrollReveal delay={100}>
-                <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+              <ScrollReveal delay={100} className="w-[86vw] sm:w-[80vw] max-w-[560px] lg:max-w-none lg:w-full shrink-0 snap-start flex">
+                <div className="w-full h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center flex-1">
                     {/* Left: Content */}
                     <div className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1">
                       <h3 className="text-xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug">
@@ -572,7 +641,7 @@ export default function LandingPage() {
                         {/* Map & Roster Split Layout (Matches /auth/active-drivers) */}
                         <div className="p-3 sm:p-4 bg-slate-50 flex flex-col md:flex-row gap-3.5">
                           {/* Live Leaflet Map Area (Offline Driver at Last Known Coordinates) */}
-                          <div className="flex-1 h-72 min-h-[260px] bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden">
+                          <div className="w-full md:flex-1 h-48 sm:h-60 md:h-72 bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden shrink-0 pointer-events-none select-none">
                             <LandingOfflineDriverMap />
                           </div>
 
@@ -633,9 +702,9 @@ export default function LandingPage() {
 
 
               {/* Card 3: Fuel Bleed & Siphon Loss */}
-              <ScrollReveal delay={100}>
-                <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+              <ScrollReveal delay={100} className="w-[86vw] sm:w-[80vw] max-w-[560px] lg:max-w-none lg:w-full shrink-0 snap-start flex">
+                <div className="w-full h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center flex-1">
                     {/* Left: Authentic Analytics Chart Embed matching demo site */}
                     <div className="lg:col-span-7">
                       <LandingAnalyticsChart />
@@ -659,6 +728,23 @@ export default function LandingPage() {
                   </div>
                 </div>
               </ScrollReveal>
+            </div>
+
+            {/* Mobile/Tablet Deck Progress Dots */}
+            <div className="mt-4 flex lg:hidden items-center justify-center gap-2">
+              {['Stoppages', 'GPS Off', 'Fuel Bleed'].map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => scrollToPreventsCard(idx)}
+                  aria-label={`View ${label}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    activePreventsIdx === idx
+                      ? 'w-7 bg-[#059669]'
+                      : 'w-2 bg-slate-300 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </section>
