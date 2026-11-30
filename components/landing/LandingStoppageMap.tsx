@@ -45,10 +45,17 @@ export default function LandingStoppageMap() {
             attribution: '&copy; OpenStreetMap contributors',
           }).addTo(map);
 
-          // Unified Popup + Downward Pointer Arrow + Incident Pin in a SINGLE DivIcon
-          // Guarantees the popup and pointer can NEVER detach from the pin
           const cardWidth = 200;
           const cardHeight = 125;
+
+          const centerOnIncident = (m: any) => {
+            m.invalidateSize({ animate: false });
+            const pt = m.project(stoppedCoord, 15);
+            const targetCenter = m.unproject([pt.x, pt.y - (cardHeight / 2 - 5)], 15);
+            m.setView(targetCenter, 15, { animate: false });
+          };
+
+          centerOnIncident(map);
 
           const unifiedHtml = `
             <div class="animate-pin-drop" style="
@@ -133,10 +140,10 @@ export default function LandingStoppageMap() {
             pinObserver.observe(containerRef.current);
           }
 
-          // Resize observer to keep tiles aligned
+          // Resize observer to keep tiles aligned and pin centered
           const observer = new ResizeObserver(() => {
             if (mapRef.current) {
-              mapRef.current.invalidateSize();
+              centerOnIncident(mapRef.current);
             }
           });
           observer.observe(containerRef.current);
@@ -158,7 +165,7 @@ export default function LandingStoppageMap() {
   }, []);
 
   return (
-    <div className="relative w-full h-full min-h-[260px] bg-slate-100 rounded-xl overflow-hidden pointer-events-none select-none cursor-default">
+    <div className="relative w-full h-full bg-slate-100 rounded-xl overflow-hidden pointer-events-none select-none cursor-default">
       {!isMapReady && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/80 gap-2">
           <Loader2 className="w-5 h-5 text-blue-600 animate-spin" />

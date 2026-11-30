@@ -31,7 +31,7 @@ const LandingHeroMap = dynamic(() => import('@/components/landing/LandingHeroMap
 const LandingStoppageMap = dynamic(() => import('@/components/landing/LandingStoppageMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full min-h-[260px] bg-slate-100 rounded-xl flex items-center justify-center">
+    <div className="w-full h-full bg-slate-100 rounded-xl flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin" />
     </div>
   ),
@@ -40,7 +40,7 @@ const LandingStoppageMap = dynamic(() => import('@/components/landing/LandingSto
 const LandingOfflineDriverMap = dynamic(() => import('@/components/landing/LandingOfflineDriverMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full min-h-[260px] bg-slate-100 rounded-xl flex items-center justify-center">
+    <div className="w-full h-full bg-slate-100 rounded-xl flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-slate-300 border-t-slate-600 rounded-full animate-spin" />
     </div>
   ),
@@ -126,66 +126,6 @@ const heroWordVariants = {
 export default function LandingPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const preventsScrollRef = useRef<HTMLDivElement>(null);
-  const [activePreventsIdx, setActivePreventsIdx] = useState(0);
-  const [isPreventsPaused, setIsPreventsPaused] = useState(false);
-  const [isPreventsInView, setIsPreventsInView] = useState(false);
-
-  useEffect(() => {
-    const el = preventsScrollRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsPreventsInView(entry.isIntersecting),
-      { threshold: 0.25 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!isPreventsInView || isPreventsPaused) return;
-    const timer = setInterval(() => {
-      if (window.innerWidth >= 1024) return;
-      setActivePreventsIdx((prev) => {
-        const next = (prev + 1) % 3;
-        const el = preventsScrollRef.current;
-        const child = el?.children[next] as HTMLElement | undefined;
-        if (el && child) {
-          el.scrollTo({ left: child.offsetLeft - 16, behavior: 'smooth' });
-        }
-        return next;
-      });
-    }, 7000);
-    return () => clearInterval(timer);
-  }, [isPreventsInView, isPreventsPaused, activePreventsIdx]);
-
-  const handlePreventsScroll = () => {
-    const el = preventsScrollRef.current;
-    if (!el) return;
-    const children = Array.from(el.children) as HTMLElement[];
-    if (children.length === 0) return;
-    const scrollLeft = el.scrollLeft;
-    let closest = 0;
-    let minDiff = Infinity;
-    children.forEach((child, idx) => {
-      const diff = Math.abs(child.offsetLeft - el.offsetLeft - scrollLeft);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closest = idx;
-      }
-    });
-    setActivePreventsIdx(closest);
-  };
-
-  const scrollToPreventsCard = (idx: number) => {
-    const el = preventsScrollRef.current;
-    if (!el) return;
-    const child = el.children[idx] as HTMLElement | undefined;
-    if (child) {
-      el.scrollTo({ left: child.offsetLeft - 16, behavior: 'smooth' });
-      setActivePreventsIdx(idx);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-[#f1f5f9] text-slate-900 selection:bg-slate-900 selection:text-white flex flex-col">
@@ -286,15 +226,6 @@ export default function LandingPage() {
             >
               How it Works
             </a>
-            <div className="pt-2 border-t border-slate-200/80 flex gap-2">
-              <Link
-                href="/auth/active-drivers"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex-1 text-center px-3 py-2.5 rounded-lg bg-[#059669] text-white text-sm font-bold"
-              >
-                Try the Demo
-              </Link>
-            </div>
           </div>
         )}
       </header>
@@ -439,12 +370,13 @@ export default function LandingPage() {
                   transition={{ delay: 0.82, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
                 >
-                  <Link
-                    href="/auth/active-drivers"
+                  <button
+                    type="button"
+                    onClick={() => setIsContactOpen(true)}
                     className="flex-1 sm:flex-initial px-5 sm:px-6 py-3.5 bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs sm:text-sm rounded-lg shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-150 inline-flex items-center justify-center cursor-pointer whitespace-nowrap"
                   >
-                    Try the Demo
-                  </Link>
+                    Schedule a Demo
+                  </button>
 
                   <button
                     onClick={() => setIsContactOpen(true)}
@@ -471,10 +403,10 @@ export default function LandingPage() {
         </section>
 
         {/* Section 2: What Our Software Prevents */}
-        <section id="why-tripsync" className="scroll-mt-16 border-t border-slate-300/80 bg-[#e8eef5] pt-12 sm:pt-14 lg:pt-16 pb-16 sm:pb-28">
+        <section id="why-tripsync" className="scroll-mt-16 border-t border-slate-300/80 bg-[#e8eef5] pt-12 sm:pt-14 lg:pt-16 pb-14 sm:pb-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             {/* Section Header */}
-            <div className="max-w-2xl mb-10 sm:mb-18">
+            <div className="max-w-2xl mb-8 sm:mb-12">
               <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-950 tracking-[-0.03em]">
                 What TripSync <span className="text-[#059669]">Prevents</span>
               </h2>
@@ -483,53 +415,42 @@ export default function LandingPage() {
               </p>
             </div>
 
-            {/* Horizontal snap-scroll deck with next-card peek on mobile/tablet, vertical stack on lg+ */}
-            <div
-              ref={preventsScrollRef}
-              onScroll={handlePreventsScroll}
-              onTouchStart={() => setIsPreventsPaused(true)}
-              onTouchEnd={() => setTimeout(() => setIsPreventsPaused(false), 4000)}
-              onMouseEnter={() => setIsPreventsPaused(true)}
-              onMouseLeave={() => setIsPreventsPaused(false)}
-              className="flex lg:block overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 sm:scroll-px-8 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 gap-4 sm:gap-6 lg:gap-0 lg:space-y-14 pb-4 lg:pb-0 scrollbar-hide items-stretch"
-            >
+            {/* Vertical card stack */}
+            <div className="space-y-6 sm:space-y-8">
               {/* Card 1: Unauthorized Stoppages */}
-              <ScrollReveal delay={0} className="w-[86vw] sm:w-[80vw] max-w-[560px] lg:max-w-none lg:w-full shrink-0 snap-start flex">
-                <div className="w-full h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center flex-1">
+              <ScrollReveal delay={0} className="w-full">
+                <div className="w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-6 lg:p-7 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
                     {/* Left: Authentic Active Drivers App Embed (No floating pills) */}
                     <div className="lg:col-span-7">
                       {/* App Window Frame (Styled exactly like /auth/active-drivers) */}
                       <div className="rounded-2xl bg-white border border-slate-200 shadow-md overflow-hidden text-slate-900">
                         {/* App Header Bar (Matches /auth/active-drivers header) */}
-                        <div className="bg-white border-b border-slate-200 px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="bg-white border-b border-slate-200 px-3.5 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                              <Navigation className="w-4 h-4 text-blue-600 shrink-0" />
+                            <h3 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                              <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
                               Active Drivers Map
                             </h3>
-                            <p className="hidden sm:block text-[11px] text-slate-500 mt-0.5">
-                              Real-time locations of all currently active trips.
-                            </p>
                           </div>
-                          <div className="flex items-center gap-1.5 sm:gap-2 bg-blue-50 text-blue-700 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-semibold text-[11px] sm:text-xs border border-blue-100 shadow-2xs shrink-0">
+                          <div className="flex items-center gap-1.5 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg font-semibold text-[11px] border border-blue-100 shadow-2xs shrink-0">
                             <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
                             3 Online &bull; 3 Active Trips
                           </div>
                         </div>
 
                         {/* Map & Roster Split Layout (Matches /auth/active-drivers) */}
-                        <div className="p-3 sm:p-4 bg-slate-50 flex flex-col md:flex-row gap-3.5">
+                        <div className="p-2.5 sm:p-3 bg-slate-50 flex flex-col md:flex-row gap-2.5 sm:gap-3">
                           {/* Live Leaflet Map Area */}
-                          <div className="w-full md:flex-1 h-48 sm:h-60 md:h-72 bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden shrink-0 pointer-events-none select-none">
+                          <div className="w-full md:flex-1 h-48 sm:h-52 md:h-56 bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden shrink-0 pointer-events-none select-none">
                             <LandingStoppageMap />
                           </div>
 
                           {/* Driver Roster Sidebar (Matches /auth/active-drivers Driver Roster) */}
-                          <div className="w-full md:w-60 bg-white rounded-xl shadow-xs border border-slate-200 p-3 flex flex-col justify-between">
+                          <div className="w-full md:w-56 bg-white rounded-xl shadow-xs border border-slate-200 p-2.5 flex flex-col justify-between">
                             <div>
-                              <h4 className="font-bold text-slate-800 text-xs mb-2">Driver Roster</h4>
-                              <div className="relative mb-2">
+                              <h4 className="hidden md:block font-bold text-slate-800 text-xs mb-2">Driver Roster</h4>
+                              <div className="hidden md:block relative mb-2">
                                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
                                 <input
                                   type="text"
@@ -540,14 +461,14 @@ export default function LandingPage() {
                               </div>
 
                               {/* Driver Card (Matches active-drivers selected state) */}
-                              <div className="w-full text-left p-2.5 rounded-xl bg-blue-50/80 border border-blue-300 ring-1 ring-blue-400 shadow-xs flex items-start gap-2.5">
-                                <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                              <div className="w-full text-left p-2 rounded-xl bg-blue-50/80 border border-blue-300 ring-1 ring-blue-400 shadow-xs flex items-start gap-2.5">
+                                <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                                   J
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex items-center justify-between">
+                                  <div className="flex items-center justify-between gap-1">
                                     <h5 className="font-semibold text-slate-900 text-xs truncate">Juan Dela Cruz</h5>
-                                    <span className="text-[9px] font-bold text-rose-600 bg-rose-50 border border-rose-100 px-1 py-0.5 rounded">
+                                    <span className="text-[9px] font-bold text-rose-600 bg-rose-50 border border-rose-100 px-1 py-0.5 rounded shrink-0">
                                       0 km/h
                                     </span>
                                   </div>
@@ -555,11 +476,11 @@ export default function LandingPage() {
                                     <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse"></span>
                                     Stopped (48m)
                                   </div>
-                                  <p className="text-[10px] text-slate-500 truncate mt-1">
+                                  <p className="text-[10px] text-slate-500 truncate mt-0.5">
                                     Manila &rarr; Calamba
                                   </p>
                                 </div>
-                                <div className="flex flex-col items-center text-[9px] font-bold px-1 py-0.5 rounded text-emerald-700 bg-emerald-50 border border-emerald-200">
+                                <div className="flex flex-col items-center text-[9px] font-bold px-1 py-0.5 rounded text-emerald-700 bg-emerald-50 border border-emerald-200 shrink-0">
                                   <BatteryFull className="w-3 h-3" />
                                   <span>84%</span>
                                 </div>
@@ -579,16 +500,16 @@ export default function LandingPage() {
 
                     {/* Right: Text Description */}
                     <div className="lg:col-span-5 flex flex-col justify-center">
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug">
+                      <h3 className="text-lg sm:text-2xl font-extrabold text-slate-950 tracking-tight leading-snug">
                         Unscheduled stops flagged before your admin even calls
                       </h3>
 
-                      <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      <p className="mt-2.5 sm:mt-3 text-sm text-slate-600 leading-relaxed">
                         When a truck sits stationary or crawls along a route, it surfaces on your live map immediately — not hours later back at the depot. TripSync tracks live stop duration and logs every stoppage with exact coordinates and timestamps for post-trip review.
                       </p>
 
-                      <div className="mt-6 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-rose-700">
-                        <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" />
+                      <div className="mt-4 flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>Live stop &amp; slow-movement flags with exact timestamps and map pins</span>
                       </div>
                     </div>
@@ -598,21 +519,21 @@ export default function LandingPage() {
 
 
               {/* Card 2: GPS Signal Cutoffs & Tampering */}
-              <ScrollReveal delay={100} className="w-[86vw] sm:w-[80vw] max-w-[560px] lg:max-w-none lg:w-full shrink-0 snap-start flex">
-                <div className="w-full h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center flex-1">
+              <ScrollReveal delay={100} className="w-full">
+                <div className="w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-6 lg:p-7 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
                     {/* Left: Content */}
                     <div className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1">
-                      <h3 className="text-xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug">
+                      <h3 className="text-lg sm:text-2xl font-extrabold text-slate-950 tracking-tight leading-snug">
                         Know when a unit goes dark — and why
                       </h3>
 
-                      <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      <p className="mt-2.5 sm:mt-3 text-sm text-slate-600 leading-relaxed">
                         Low battery, signal drops, and disabled GPS look different on your map. TripSync monitors live connectivity, device battery, and GPS status together — flagging offline units and GPS-off events within a minute, not after the truck shows up at the depot.
                       </p>
 
-                      <div className="mt-5 sm:mt-6 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-amber-800">
-                        <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
+                      <div className="mt-4 flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>Last known coordinates, battery level &amp; GPS-off duration preserved on every trip</span>
                       </div>
                     </div>
@@ -622,34 +543,31 @@ export default function LandingPage() {
                       {/* App Window Frame (Styled exactly like /auth/active-drivers) */}
                       <div className="rounded-2xl bg-white border border-slate-200 shadow-md overflow-hidden text-slate-900">
                         {/* App Header Bar (Matches /auth/active-drivers header) */}
-                        <div className="bg-white border-b border-slate-200 px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="bg-white border-b border-slate-200 px-3.5 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                              <Navigation className="w-4 h-4 text-blue-600 shrink-0" />
+                            <h3 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                              <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
                               Active Drivers Map
                             </h3>
-                            <p className="hidden sm:block text-[11px] text-slate-500 mt-0.5">
-                              Real-time locations of all currently active trips.
-                            </p>
                           </div>
-                          <div className="flex items-center gap-1.5 sm:gap-2 bg-slate-100 text-slate-700 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-semibold text-[11px] sm:text-xs border border-slate-200 shadow-2xs shrink-0">
+                          <div className="flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-semibold text-[11px] border border-slate-200 shadow-2xs shrink-0">
                             <span className="h-2 w-2 rounded-full bg-slate-400"></span>
                             2 Online &bull; 1 Offline
                           </div>
                         </div>
 
                         {/* Map & Roster Split Layout (Matches /auth/active-drivers) */}
-                        <div className="p-3 sm:p-4 bg-slate-50 flex flex-col md:flex-row gap-3.5">
+                        <div className="p-2.5 sm:p-3 bg-slate-50 flex flex-col md:flex-row gap-2.5 sm:gap-3">
                           {/* Live Leaflet Map Area (Offline Driver at Last Known Coordinates) */}
-                          <div className="w-full md:flex-1 h-48 sm:h-60 md:h-72 bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden shrink-0 pointer-events-none select-none">
+                          <div className="w-full md:flex-1 h-48 sm:h-52 md:h-56 bg-slate-100 rounded-xl shadow-xs border border-slate-200 relative overflow-hidden shrink-0 pointer-events-none select-none">
                             <LandingOfflineDriverMap />
                           </div>
 
                           {/* Driver Roster Sidebar (Matches /auth/active-drivers Driver Roster with Offline State) */}
-                          <div className="w-full md:w-60 bg-white rounded-xl shadow-xs border border-slate-200 p-3 flex flex-col justify-between">
+                          <div className="w-full md:w-56 bg-white rounded-xl shadow-xs border border-slate-200 p-2.5 flex flex-col justify-between">
                             <div>
-                              <h4 className="font-bold text-slate-800 text-xs mb-2">Driver Roster</h4>
-                              <div className="relative mb-2">
+                              <h4 className="hidden md:block font-bold text-slate-800 text-xs mb-2">Driver Roster</h4>
+                              <div className="hidden md:block relative mb-2">
                                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
                                 <input
                                   type="text"
@@ -660,14 +578,14 @@ export default function LandingPage() {
                               </div>
 
                               {/* Driver Card (Matches active-drivers selected offline state) */}
-                              <div className="w-full text-left p-2.5 rounded-xl bg-slate-50/90 border border-slate-300 ring-1 ring-slate-400 shadow-xs flex items-start gap-2.5">
-                                <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                              <div className="w-full text-left p-2 rounded-xl bg-slate-50/90 border border-slate-300 ring-1 ring-slate-400 shadow-xs flex items-start gap-2.5">
+                                <div className="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                                   A
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex items-center justify-between">
+                                  <div className="flex items-center justify-between gap-1">
                                     <h5 className="font-semibold text-slate-900 text-xs truncate">Arnel Mendoza</h5>
-                                    <span className="text-[9px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1 py-0.5 rounded">
+                                    <span className="text-[9px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1 py-0.5 rounded shrink-0">
                                       Offline
                                     </span>
                                   </div>
@@ -675,11 +593,11 @@ export default function LandingPage() {
                                     <span className="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
                                     Offline
                                   </div>
-                                  <p className="text-[10px] text-slate-500 truncate mt-1">
+                                  <p className="text-[10px] text-slate-500 truncate mt-0.5">
                                     Manila &rarr; Batangas
                                   </p>
                                 </div>
-                                <div className="flex flex-col items-center text-[9px] font-bold px-1 py-0.5 rounded text-rose-700 bg-rose-50 border border-rose-200">
+                                <div className="flex flex-col items-center text-[9px] font-bold px-1 py-0.5 rounded text-rose-700 bg-rose-50 border border-rose-200 shrink-0">
                                   <BatteryWarning className="w-3 h-3" />
                                   <span>18%</span>
                                 </div>
@@ -702,25 +620,27 @@ export default function LandingPage() {
 
 
               {/* Card 3: Fuel Bleed & Siphon Loss */}
-              <ScrollReveal delay={100} className="w-[86vw] sm:w-[80vw] max-w-[560px] lg:max-w-none lg:w-full shrink-0 snap-start flex">
-                <div className="w-full h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center flex-1">
+              <ScrollReveal delay={100} className="w-full">
+                <div className="w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-6 lg:p-7 relative overflow-hidden shadow-[0_6px_20px_-3px_rgba(15,23,42,0.14),0_3px_8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_38px_-4px_rgba(15,23,42,0.24),0_6px_14px_rgba(15,23,42,0.10)] transition-shadow duration-300 ease-out">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
                     {/* Left: Authentic Analytics Chart Embed matching demo site */}
                     <div className="lg:col-span-7">
-                      <LandingAnalyticsChart />
+                      <div className="rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden bg-white">
+                        <LandingAnalyticsChart compact />
+                      </div>
                     </div>
 
                     {/* Right: Text Description */}
                     <div className="lg:col-span-5 flex flex-col justify-center">
-                      <h3 className="text-xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug">
+                      <h3 className="text-lg sm:text-2xl font-extrabold text-slate-950 tracking-tight leading-snug">
                         The numbers don't lie — fuel requests might
                       </h3>
 
-                      <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      <p className="mt-2.5 sm:mt-3 text-sm text-slate-600 leading-relaxed">
                         TripSync benchmarks every trip's fuel request against route-based consumption estimates — factoring in distance, vehicle specs, and load weight. When fuel requested doesn't match the route, the gap stands out on your dashboard with vehicle, driver, and trip data attached.
                       </p>
 
-                      <div className="mt-5 sm:mt-6 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-emerald-800">
+                      <div className="mt-4 flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>Fuel requested, consumption &amp; mileage analytics — broken down by vehicle and driver</span>
                       </div>
@@ -728,23 +648,6 @@ export default function LandingPage() {
                   </div>
                 </div>
               </ScrollReveal>
-            </div>
-
-            {/* Mobile/Tablet Deck Progress Dots */}
-            <div className="mt-4 flex lg:hidden items-center justify-center gap-2">
-              {['Stoppages', 'GPS Off', 'Fuel Bleed'].map((label, idx) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => scrollToPreventsCard(idx)}
-                  aria-label={`View ${label}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    activePreventsIdx === idx
-                      ? 'w-7 bg-[#059669]'
-                      : 'w-2 bg-slate-300 hover:bg-slate-400'
-                  }`}
-                />
-              ))}
             </div>
           </div>
         </section>
@@ -763,20 +666,14 @@ export default function LandingPage() {
                 Ready to streamline your fleet operations?
               </h2>
               <p className="mt-3 sm:mt-3.5 text-sm sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed">
-                Try the live admin dashboard or speak with our logistics solutions team.
+                Speak with our logistics solutions team to see how TripSync fits your fleet.
               </p>
 
               <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
-                <Link
-                  href="/auth/active-drivers"
-                  className="px-6 py-3.5 bg-slate-950 hover:bg-slate-800 text-white font-semibold text-sm rounded-lg shadow-sm hover:shadow active:scale-[0.98] transition-all duration-150 cursor-pointer inline-flex items-center justify-center"
-                >
-                  Try the Demo
-                </Link>
-
                 <button
+                  type="button"
                   onClick={() => setIsContactOpen(true)}
-                  className="px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm rounded-lg border border-slate-200 shadow-2xs active:scale-[0.98] transition-all duration-150 cursor-pointer inline-flex items-center justify-center"
+                  className="px-6 py-3.5 bg-slate-950 hover:bg-slate-800 text-white font-semibold text-sm rounded-lg shadow-sm hover:shadow active:scale-[0.98] transition-all duration-150 cursor-pointer inline-flex items-center justify-center"
                 >
                   Contact us
                 </button>
